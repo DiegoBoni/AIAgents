@@ -21,7 +21,7 @@ while [[ $# -gt 0 ]]; do
     --mode)  MODE="$2";  shift 2 ;;
     --target) TARGET="$2"; shift 2 ;;
     -h|--help)
-      echo "Usage: install.sh [--agent claude|codex|gemini|all] [--mode copy|link] [--target PATH]"
+      echo "Usage: install.sh [--agent claude|codex|gemini|copilot|all] [--mode copy|link] [--target PATH]"
       exit 0
       ;;
     *) echo "Unknown argument: $1" >&2; exit 1 ;;
@@ -29,8 +29,8 @@ while [[ $# -gt 0 ]]; do
 done
 
 # ── validate ──────────────────────────────────────────────────────────────────
-case "$AGENT" in codex|gemini|claude|all) ;; *)
-  echo "Invalid --agent: $AGENT  (use: claude | codex | gemini | all)" >&2; exit 1 ;;
+case "$AGENT" in codex|gemini|claude|copilot|all) ;; *)
+  echo "Invalid --agent: $AGENT  (use: claude | codex | gemini | copilot | all)" >&2; exit 1 ;;
 esac
 
 case "$MODE" in copy|link) ;; *)
@@ -75,6 +75,7 @@ echo "  4. Run /plan         →  architecture and phased implementation plan"
 echo "  5. Run /tasks        →  execution task list with dependencies"
 echo "  6. Run /implement    →  execute tasks domain-by-domain with progress tracking"
 echo ""
+echo "  KrakBot: the coding orchestrator agent is installed too (claude --agent krakbot, or ask for it by name)"
 echo "  Optional: /skill <name> <domain>  →  create a project-specific skill"
 echo "  Optional: /fix <desc> <file>      →  minimal bug fix without spec/plan/tasks"
 echo ""

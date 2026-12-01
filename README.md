@@ -163,6 +163,30 @@ no manual steps needed.
 
 ---
 
+## KrakBot 🐙 — the coding orchestrator
+
+Bootstrap installs KrakBot for every selected brand. It writes code using the workflow steps and domain
+skills, and delegates independent tasks to other agents, then checks their work.
+
+| Brand | Agent file | How to call it | Delegation |
+|---|---|---|---|
+| Claude | `.claude/agents/krakbot.md` | `claude --agent krakbot`, or "use krakbot to ..." | Agent tool |
+| Codex | `.codex/agents/krakbot.toml` | "KrakBot, ..." | Codex subagents |
+| Gemini | `.gemini/agents/krakbot.md` | "KrakBot, ..." (without `@`) | From the main session only: Gemini subagents cannot call other agents |
+| Copilot | `.github/agents/krakbot.agent.md` | Agent picker | `agent` tool, where the surface allows it |
+
+KrakBot works with **SDD (spec-driven development)** using the same workflow steps:
+
+- It reads `.ai/current` and the spec files to know the current stage, so it can resume.
+- It stops for your approval twice: after the spec, and after the plan plus tasks. You can waive both.
+- Every task lists the acceptance criteria it covers and keeps its status in `tasks.md`.
+- A red or amber review creates new tasks and is reviewed again. If the requirement changes, the spec changes first.
+
+Handoff between brands goes through `.ai/current` and `specs/`. KrakBot runs another vendor's CLI only
+if you ask for it.
+
+---
+
 ## Recommended workflow
 
 ### New project setup
@@ -271,7 +295,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/DiegoBoni/AIAgents/main/inst
 ### Options
 
 ```
---agent AGENT   claude | codex | gemini | all  (default: all)
+--agent AGENT   claude | codex | gemini | copilot | all  (default: all)
 --mode  MODE    copy | link                    (default: copy)
 --target PATH   target project path            (install.sh only)
 --repo  PATH    target project path            (bootstrap-commands.sh only)
