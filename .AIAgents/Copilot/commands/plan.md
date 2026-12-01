@@ -10,7 +10,7 @@ usage: Paste this prompt into Copilot Chat
 Create a technical plan for the current spec.
 
 Steps:
-1. Read `.ai/current` to get the spec directory. If missing, stop and ask the user to run scan first.
+1. Read `.ai/current` to get the spec directory. If missing, stop and ask the user to run the spec prompt first.
 2. Read `spec.md`. Check that `Ready for plan: yes` in the Handoff block.
 3. Analyze requirements and project constraints.
 4. Define architecture notes and any data model changes needed.

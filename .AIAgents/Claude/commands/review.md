@@ -20,11 +20,12 @@ approach as the rest of the pipeline.
 
 1. Resolve spec directory: use arguments if given, otherwise read `.ai/current`.
    - If `.ai/current` is missing → stop, ask user to run `/spec` first.
-2. Read `spec.md` — extract the full **Acceptance Criteria** section.
+2. Read `spec.md` — extract the full **Acceptance Criteria** section, with each criterion's ID (`AC1`, ...).
 3. Determine the domains touched by this feature (read `tasks.md` domain assignments).
 4. For each domain, read only `[context.<domain>]` from `.ai/project-context.md`.
 5. Get the list of changed files:
-   - Run `git diff --name-only HEAD` to find uncommitted changes.
+   - Run `git diff --name-only HEAD` to find uncommitted changes to tracked files.
+   - Run `git ls-files --others --exclude-standard` to find new, untracked files — they do not appear in `git diff`.
    - Or, if the spec has a `<!-- created: YYYY-MM-DD -->` header, run `git log --since` to find relevant commits.
 6. Read only the changed files relevant to the spec's domains.
 7. For each acceptance criterion:
@@ -49,9 +50,9 @@ approach as the rest of the pipeline.
 
 | # | Criterion | Status | Evidence |
 |---|-----------|--------|----------|
-| 1 | Given X When Y Then Z | ✅ green | src/api/checkout.ts:42, checkout.test.ts:18 |
-| 2 | Given X When Y Then Z | ⚠️ amber | implemented in checkout.ts, no test found |
-| 3 | Given X When Y Then Z | ❌ red  | not found in changed files |
+| AC1 | Given X When Y Then Z | ✅ green | src/api/checkout.ts:42, checkout.test.ts:18 |
+| AC2 | Given X When Y Then Z | ⚠️ amber | implemented in checkout.ts, no test found |
+| AC3 | Given X When Y Then Z | ❌ red  | not found in changed files |
 
 ## Quality Gates
 
@@ -62,7 +63,7 @@ approach as the rest of the pipeline.
 
 ## Gaps
 
-- Criterion 3: <what's missing and where it should be added>
+- AC3: <what's missing and where it should be added>
 - Coverage gap: <which files/paths are uncovered>
 
 ## Next steps
@@ -77,3 +78,5 @@ approach as the rest of the pipeline.
 - Amber is not failure — it means the feature works but needs a test added
 - If git history is unclear, ask the user to specify which files to review
 - Save `review.md` always — even if all green, the record is valuable
+- A criterion that no task in `tasks.md` covers is a gap: report it, and mark it ❌ if the code does not implement it
+- The overall verdict is the worst status in the table

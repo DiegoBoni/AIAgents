@@ -34,7 +34,7 @@ to `/plan` without additional context.
    - **Actors**: who initiates or is affected
    - **User journeys**: primary, alternative, and error flows
    - **Edge cases**: boundary conditions, concurrent access, empty states, failures
-   - **Testable requirements**: acceptance criteria in Given / When / Then form
+   - **Testable requirements**: acceptance criteria in Given / When / Then form, numbered `AC1`, `AC2`, ...
 7. Add:
    - **Assumptions**: explicit, numbered
    - **Open questions**: max 3, marked `NEEDS CLARIFICATION`
@@ -77,7 +77,8 @@ One paragraph. What this feature/bug is and why it matters.
 - Condition → outcome
 
 ## Acceptance Criteria
-- Given <context> When <action> Then <outcome>
+- AC1: Given <context> When <action> Then <outcome>
+- AC2: Given <context> When <action> Then <outcome>
 
 ## Edge Cases
 - Case: expected behavior
@@ -106,6 +107,7 @@ One paragraph. What this feature/bug is and why it matters.
 - Features go in `specs/features/`, bugs in `specs/bugs/` — never mix
 - Always update `.ai/current` — this is the contract with downstream skills
 - Do not write implementation details — spec only, no code or data model choices
-- Every acceptance criterion must be independently testable
+- Every acceptance criterion must be independently testable and have an ID (`AC1`, `AC2`, ...) — tasks and reviews refer to it
+- Never renumber or reuse an ID: a removed criterion keeps its number retired
 - Mark every assumption explicitly — never assume silently
 - Keep the handoff block complete — incomplete handoffs block the next agent

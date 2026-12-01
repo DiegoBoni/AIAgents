@@ -19,8 +19,9 @@ $ARGUMENTS
 3. Group tasks by domain. For each task in dependency order:
    a. Load `.codex/skills/<domain>/SKILL.md`.
    b. Read only `[context.<domain>]` from `.ai/project-context.md`.
-   c. Implement the minimum change satisfying the task's validation criteria.
-   d. Log cross-domain impacts — do not resolve them in the same step.
+   c. Set `Status: in-progress` in `tasks.md`, then implement the minimum change satisfying the task's validation criteria.
+   d. Set `Status: done` in `tasks.md` when its validation passes (`Status: blocked: <reason>` if it cannot be finished).
+   e. Log cross-domain impacts — do not resolve them in the same step.
 4. Return per-task summary: files changed, validation status, flags.
 
 ## Rules
@@ -28,3 +29,4 @@ $ARGUMENTS
 - Resolve from `.ai/current` when no args given.
 - Load only the domain section needed.
 - One domain per step — never mix backend and frontend in a single task.
+- `tasks.md` is the source of truth for progress: other agents resume from its `Status` lines.
