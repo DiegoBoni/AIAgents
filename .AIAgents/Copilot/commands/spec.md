@@ -12,7 +12,7 @@ Create a spec for: <DESCRIPTION>
 Steps:
 1. Determine type: if description starts with "bug:" create in `specs/bugs/`, otherwise `specs/features/`.
 2. Create a slug (2-4 words, kebab-case) and the directory.
-3. Write `spec.md` with: summary, actors, user journeys, acceptance criteria, edge cases, assumptions, open questions.
+3. Write `spec.md` with: summary, actors, user journeys, acceptance criteria (numbered `AC1`, `AC2`, ...), edge cases, assumptions, open questions.
 4. Mark unknowns as `NEEDS CLARIFICATION` (max 3).
 5. Add a Handoff block at the end:
    ```
@@ -29,4 +29,4 @@ Steps:
 Rules:
 - Always update `.ai/current` — downstream steps depend on it.
 - No implementation details — requirements only.
-- Every acceptance criterion must be independently testable.
+- Every acceptance criterion must be independently testable and have an ID. Never renumber or reuse an ID.

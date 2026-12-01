@@ -12,10 +12,10 @@ Execute the next pending task(s) from the current task list.
 Steps:
 1. Read `.ai/current` to get the spec directory.
 2. Read `tasks.md`. Identify the next todo task(s) — respect depends-on ordering.
-3. Load the domain skill for the task's domain from `.copilot/skills/<domain>/SKILL.md`.
+3. Load the domain skill for the task's domain from `.github/skills/<domain>/SKILL.md`.
 4. Read only the matching `[context.<domain>]` section from `.ai/project-context.md`.
-5. Implement the task following the skill workflow.
-6. Mark the task as `done` in `tasks.md`.
+5. Set the task's status to `in-progress` in `tasks.md`, then implement it following the skill workflow.
+6. When its validation passes, mark the task as `done` in `tasks.md`.
 7. Return: task completed, files changed, flags for downstream tasks.
 
 Rules:

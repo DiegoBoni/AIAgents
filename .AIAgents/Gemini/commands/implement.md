@@ -21,6 +21,7 @@ $ARGUMENTS
    - Domain assignment is correct.
    - Dependencies are declared and ordering is valid.
    - Quality gates are measurable.
+   - Every acceptance criterion (`AC` ID) in `spec.md` is covered by at least one task (`Covers`), and every task has a `Status`.
 4. Flag tasks that are under-specified or have missing validation.
 5. Identify cross-domain risks that could block implementation.
 6. Return a readiness report — green / amber / red per task.

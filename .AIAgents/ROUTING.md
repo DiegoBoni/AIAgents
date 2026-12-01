@@ -41,6 +41,15 @@ The `.AIAgents/` folder stays **only in this source repo** — it is not copied 
 ¹ Copilot has no native slash commands — these are prompt templates to paste in Copilot Chat.
 ² Skills in `.github/skills/` are auto-discovered by Copilot Agent Mode (VS Code). In regular chat, paste manually.
 
+## Agent definitions (KrakBot)
+
+| Agent | Source (this repo) | Target project |
+|---|---|---|
+| Claude | `.AIAgents/Claude/agents/krakbot.md` | `.claude/agents/krakbot.md` |
+| Codex | `.AIAgents/Codex/agents/krakbot.toml` | `.codex/agents/krakbot.toml` |
+| Gemini | `.AIAgents/Gemini/agents/krakbot.md` | `.gemini/agents/krakbot.md` |
+| Copilot | `.AIAgents/Copilot/agents/krakbot.agent.md` | `.github/agents/krakbot.agent.md` |
+
 ## Source paths (this repo only)
 
 | Agent | Commands (source) | Skills (source) |

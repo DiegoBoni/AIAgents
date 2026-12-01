@@ -27,11 +27,11 @@ $ARGUMENTS
    - Tasks with no dependencies and different domains → candidate for parallel sub-agents.
    - Tasks with declared dependencies → execute in dependency order.
 5. For each task (or domain batch):
-   a. Mark task as `in_progress` in TodoWrite.
+   a. Mark task as `in_progress` in TodoWrite and set `Status: in-progress` in `tasks.md`.
    b. Load `.claude/skills/<domain>/SKILL.md`.
    c. Read only `[context.<domain>]` from `.ai/project-context.md`.
    d. Implement the minimum change that satisfies the task's validation criteria.
-   e. Mark task as `done` in TodoWrite immediately on completion.
+   e. Mark task as `done` in TodoWrite and set `Status: done` in `tasks.md` immediately on completion (`Status: blocked: <reason>` if it cannot be finished).
    f. Log cross-domain impacts as follow-up items — do NOT resolve them in the same task.
 6. After all tasks: emit the final report.
 
@@ -45,6 +45,7 @@ When tasks in different domains have no dependencies between them:
   - The matching context section: `[context.<domain>]` from `.ai/project-context.md`
   - The spec file for reference: `spec.md` from the resolved directory
 - Collect sub-agent results and merge before reporting.
+- Sub-agents do not edit `tasks.md`; only this skill updates `Status`, so parallel tasks never overwrite each other.
 
 ## Output
 
@@ -70,4 +71,5 @@ When tasks in different domains have no dependencies between them:
 - Never load the full `project-context.md` — only the matching `[context.<domain>]` section
 - Never implement cross-domain impacts in the same task — flag them
 - Mark TodoWrite tasks in real time — not at the end
+- Keep `Status:` in `tasks.md` in step with TodoWrite — `status` and other agents read the file, not the session
 - One concern per task — no feature + fix + refactor in a single step

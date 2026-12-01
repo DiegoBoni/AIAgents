@@ -9,7 +9,7 @@ Usage:
 
 Options:
   --repo PATH     Target repository path. Default: current directory.
-  --agent AGENT   codex | gemini | claude | all. Default: all.
+  --agent AGENT   codex | gemini | claude | copilot | all. Default: all.
   --mode MODE     copy | link. Default: copy.
   -h, --help      Show help.
 
@@ -134,6 +134,30 @@ install_skills() {
   done
 }
 
+install_agents() {
+  local src_dir="$1"
+  local dest_dir="$2"
+
+  [[ -d "$src_dir" ]] || return 0
+
+  local file
+  for file in "$src_dir"/*; do
+    [[ -f "$file" ]] || continue
+    case "$file" in *.md|*.toml) ;; *) continue ;; esac
+
+    mkdir -p "$dest_dir"
+    local dest="$dest_dir/$(basename "$file")"
+
+    if [[ "$MODE" == "copy" ]]; then
+      cp "$file" "$dest"
+    else
+      ln -sfn "$file" "$dest"
+    fi
+
+    echo "Installed agent: $dest"
+  done
+}
+
 ensure_project_context() {
   local target_context="$REPO_PATH/.ai/project-context.md"
   local template_context="$MODULE_ROOT/_shared/templates/project-context-template.md"
@@ -232,6 +256,7 @@ skill_lines() {
 install_codex() {
   install_files "$MODULE_ROOT/Codex/commands" "$REPO_PATH/.codex/commands"
   install_skills "$MODULE_ROOT/Codex/skills" "$REPO_PATH/.codex/skills"
+  install_agents "$MODULE_ROOT/Codex/agents" "$REPO_PATH/.codex/agents"
 
   local file="$REPO_PATH/AGENTS.md"
   ensure_header "$file" "AGENTS Instructions"
@@ -244,6 +269,11 @@ Load command files from .codex/commands/*.md
 
 Domain skills available (load only the skill for your current task):
 $(skill_lines ".codex/skills")
+
+KrakBot agent (.codex/agents/krakbot.toml):
+- Orchestrator that codes and delegates to subagents using these skills.
+- When the user addresses KrakBot, read that file and follow its developer_instructions in this session.
+  Doing so authorizes spawning subagents under the criteria in that file.
 
 Startup behavior (required):
 1. Run \`/scan\` first to create/update \`.ai/project-context.md\`.
@@ -282,6 +312,7 @@ DOC
 install_gemini() {
   install_files "$MODULE_ROOT/Gemini/commands" "$REPO_PATH/.gemini/commands"
   install_skills "$MODULE_ROOT/Gemini/skills" "$REPO_PATH/.gemini/skills"
+  install_agents "$MODULE_ROOT/Gemini/agents" "$REPO_PATH/.gemini/agents"
 
   local file="$REPO_PATH/GEMINI.md"
   ensure_header "$file" "Gemini Instructions"
@@ -294,6 +325,11 @@ Load command files from .gemini/commands/*.md
 
 Domain skills available (load only the skill for your current task):
 $(skill_lines ".gemini/skills")
+
+KrakBot agent (.gemini/agents/krakbot.md):
+- Orchestrator that codes and delegates using these skills.
+- When the user addresses KrakBot without "@", read that file and take that role in this main session,
+  so it can delegate to subagents. "@krakbot" runs it as a subagent, which cannot delegate.
 
 Startup behavior (required):
 1. Run \`/scan\` first to create/update \`.ai/project-context.md\`.
@@ -332,6 +368,7 @@ DOC
 install_claude() {
   install_files "$MODULE_ROOT/Claude/commands" "$REPO_PATH/.claude/commands"
   install_skills "$MODULE_ROOT/Claude/skills" "$REPO_PATH/.claude/skills"
+  install_agents "$MODULE_ROOT/Claude/agents" "$REPO_PATH/.claude/agents"
 
   local file="$REPO_PATH/CLAUDE.md"
   ensure_header "$file" "Claude Instructions"
@@ -363,6 +400,10 @@ Workflow skills — invoke by name to execute a pipeline step:
 Domain skills — load only the skill matching your current task:
 $(skill_lines ".claude/skills")
 
+KrakBot agent (.claude/agents/krakbot.md):
+- Orchestrator that codes and delegates to subagents using these skills.
+- Run the whole session as KrakBot with \`claude --agent krakbot\`, or ask for it by name ("use krakbot to ...").
+
 Startup behavior (required):
 1. Invoke the \`scan\` skill first to create/update \`.ai/project-context.md\`.
 2. If \`project-context.md\` already exists, refresh it when stack, architecture, integrations, or standards change.
@@ -388,6 +429,7 @@ install_copilot() {
 
   install_files "$MODULE_ROOT/Copilot/commands" "$dest_commands"
   install_skills "$MODULE_ROOT/Copilot/skills" "$dest_skills"
+  install_agents "$MODULE_ROOT/Copilot/agents" "$REPO_PATH/.github/agents"
 
   local file="$REPO_PATH/.github/copilot-instructions.md"
   mkdir -p "$REPO_PATH/.github"
@@ -416,6 +458,11 @@ when your prompt is relevant to a domain. No manual loading needed.
 - \`.github/skills/data/SKILL.md\`
 - \`.github/skills/testing/SKILL.md\`
 - \`.github/skills/devops/SKILL.md\`
+
+## KrakBot agent
+
+\`.github/agents/krakbot.agent.md\` defines KrakBot, an orchestrator that codes and delegates to subagents
+using these skills. Select it in the Copilot agent picker.
 
 ## Workflow commands (prompt templates)
 
@@ -475,4 +522,4 @@ fi
 ensure_project_context
 
 echo "Done. Installed in $REPO_PATH:"
-echo "  .claude/   .codex/   .gemini/   .copilot/commands/   .github/skills/   .github/copilot-instructions.md   .ai/project-context.md"
+echo "  .claude/   .codex/   .gemini/   .copilot/commands/   .github/skills/   .github/agents/   .github/copilot-instructions.md   .ai/project-context.md"

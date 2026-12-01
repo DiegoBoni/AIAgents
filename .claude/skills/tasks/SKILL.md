@@ -29,6 +29,8 @@ Optional path to spec directory. If omitted, reads from `.ai/current`.
    - **Dependencies**: task IDs that must complete first (empty = can start immediately)
    - **Validation**: concrete check that confirms the task is done
    - **Parallel**: yes | no (can it run alongside other domain tasks?)
+   - **Covers**: the acceptance criteria IDs from `spec.md` it satisfies (`AC1, AC3`), or `enabler: <task IDs it unblocks>`
+   - **Status**: `todo` (initial value)
 4. Save `tasks.md` in the same directory as `spec.md` and `plan.md`.
 5. Return: critical path + tasks grouped by domain + parallelizable batches.
 
@@ -50,18 +52,24 @@ T01 → T03 → T05 → T07
 - Depends on: —
 - Parallel: yes
 - Validation: <concrete check>
+- Covers: AC1, AC2
+- Status: todo
 
 ### T02 — <task name>
 - Domain: data
 - Depends on: —
 - Parallel: yes
 - Validation: <concrete check>
+- Covers: enabler: T03
+- Status: todo
 
 ### T03 — <task name>
 - Domain: backend
 - Depends on: T01, T02
 - Parallel: no
 - Validation: <concrete check>
+- Covers: AC1, AC3
+- Status: todo
 ```
 
 ## Rules
@@ -69,4 +77,6 @@ T01 → T03 → T05 → T07
 - Resolve from `.ai/current` when no args given
 - Each task must have exactly one domain — split cross-domain work into separate tasks
 - Validation must be concrete and independently verifiable
+- Every acceptance criterion in `spec.md` must be covered by at least one task, and that task's validation must show how the criterion is tested
+- `Status` is one of: `todo` | `in-progress` | `done` | `blocked: <reason>` — `implement` keeps it up to date
 - Tasks with no dependencies and different domains are candidates for parallel sub-agents in `implement`
