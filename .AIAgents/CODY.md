@@ -66,8 +66,21 @@ it, watch every step and answer its two approval stops. That is the intended way
 
 ## The crew
 
-Cody is the lead. It comes with **seven specialists**, installed together on all four brands. Cody calls them when a
-task fits; you can also run one yourself (for example `claude --agent argus`).
+Cody is the lead. It comes with **seven specialists**, installed together on all four brands.
+
+**You only talk to Cody.** The crew answers to Cody, never to you. Cody decides who handles each task, reads their
+reports, checks them, and tells you the result in its own voice, saying who did what. Their questions reach you through
+Cody, gathered into one question with a recommendation. Cody sends work to the matching crew member by default, even for
+small tasks, and does it itself only when it is trivial or no crew member fits.
+
+You can still call a crew member directly if you really want to, and how hidden they are depends on the tool:
+
+| Brand | Calling a crew member directly |
+|---|---|
+| Claude | Possible (`claude --agent argus`, or an @-mention). The frontmatter has no option to hide a subagent, so each description says "Cody calls it, you do not need to". |
+| Codex | Only if you ask for it by name: Codex does not spawn agents on its own. |
+| Gemini | Possible (`@name`). The docs list no way to hide a subagent, so Cody's instructions are what route the work. |
+| Copilot | Hidden from the picker (`user-invocable: false`). Not tested. |
 
 | Agent | Role | Edits | Why separate |
 |---|---|---|---|
@@ -213,7 +226,7 @@ only launches another vendor's CLI if you ask it to.
 | Gemini, Copilot | Not run (CLIs not available when it was built). Formats follow each vendor's docs |
 | Name, memory and style | Claude: asks the name, saves it, greets you in a new session; `none`, `plain` and Engram-not-connected behave as described. Codex: asks the name. |
 | Engram connected, Gemini and Copilot memory | Not run |
-| The crew, on Claude | Each of the seven ran as the main agent on a small project with a seeded bug (3 criteria, 1 met). Scout cited `file:line` and left code untouched. Tess wrote 19 tests mapped to AC1-AC3 and reported 10 failures as production bugs without touching the code. Argus gave red and wrote only `review.md`. Bugsy reproduced the failure and proposed the fix without applying it. Aegis found the SQL injection and showed the fake key truncated. Scribe wrote a 10-criterion spec and returned its open questions. Shippy refused to write a changelog claiming validation that did not exist. Cody delegated the review to Argus (`subagent_type: argus`). |
+| The crew, on Claude | Each of the seven ran as the main agent on a small project with a seeded bug (3 criteria, 1 met). Scout cited `file:line` and left code untouched. Tess wrote 19 tests mapped to AC1-AC3 and reported 10 failures as production bugs without touching the code. Argus gave red and wrote only `review.md`. Bugsy reproduced the failure and proposed the fix without applying it. Aegis found the SQL injection and showed the fake key truncated. Scribe wrote a 10-criterion spec and returned its open questions. Shippy refused to write a changelog claiming validation that did not exist. Cody delegated the review to Argus (`subagent_type: argus`), and delegated a new request to Scribe, checked the spec it returned and asked me Scribe's open questions itself, as one table with defaults. |
 | The crew, on Codex | Argus gave red, wrote only `review.md` and left the code untouched. The other six were not run on Codex. |
 | Parallel crew work, Tess then Argus after a fix, Gemini and Copilot crew | Not run |
 | Amber/red review loop, parallel multi-agent implementation | Not run |
@@ -270,8 +283,21 @@ paso y respondés sus dos pausas de aprobación. Esa es la forma pensada.
 
 ## El equipo
 
-Cody es el líder. Viene con **siete especialistas**, instalados juntos en las cuatro marcas. Cody los llama cuando una
-tarea encaja; también podés correr uno vos (por ejemplo `claude --agent argus`).
+Cody es el líder. Viene con **siete especialistas**, instalados juntos en las cuatro marcas.
+
+**Solo hablás con Cody.** El equipo le responde a Cody, nunca a vos. Cody decide quién se encarga de cada tarea, lee sus
+informes, los verifica y te cuenta el resultado con su propia voz, diciendo quién hizo qué. Las preguntas del equipo te
+llegan a través de Cody, juntas en una sola pregunta y con una recomendación. Cody manda el trabajo al miembro que
+corresponde por defecto, incluso las tareas chicas, y lo hace él solo únicamente cuando es trivial o ninguno encaja.
+
+Igual podés llamar a un miembro directamente si de verdad querés, y qué tan ocultos quedan depende de la herramienta:
+
+| Marca | Llamar a un miembro directamente |
+|---|---|
+| Claude | Se puede (`claude --agent argus`, o una @-mención). El frontmatter no tiene una opción para ocultar un subagente, así que cada descripción dice "Cody lo llama, no hace falta que lo llames". |
+| Codex | Solo si lo pedís por nombre: Codex no lanza agentes por su cuenta. |
+| Gemini | Se puede (`@nombre`). La doc no lista forma de ocultar un subagente, así que lo que enruta el trabajo son las instrucciones de Cody. |
+| Copilot | Oculto del selector (`user-invocable: false`). No probado. |
 
 | Agente | Rol | Edita | Por qué separado |
 |---|---|---|---|
@@ -420,7 +446,7 @@ otro proveedor si se lo pedís.
 | Gemini, Copilot | No se corrieron (no había esos CLIs al construirlo). Los formatos siguen la doc de cada proveedor |
 | Nombre, memoria y estilo | Claude: pregunta el nombre, lo guarda y te saluda en una sesión nueva; `none`, `plain` y Engram sin conectar se comportan como se describe. Codex: pregunta el nombre. |
 | Engram conectado, memoria en Gemini y Copilot | No se corrieron |
-| El equipo, en Claude | Los siete corrieron como agente principal en un proyecto chico con un bug sembrado (3 criterios, 1 cumplido). Scout citó `archivo:línea` y no tocó el código. Tess escribió 19 tests mapeados a AC1-AC3 y reportó 10 fallas como bugs de producción sin tocar el código. Argus dio rojo y escribió solo `review.md`. Bugsy reprodujo la falla y propuso el arreglo sin aplicarlo. Aegis encontró la inyección SQL y mostró la clave falsa truncada. Scribe escribió una spec de 10 criterios y devolvió sus preguntas abiertas. Shippy se negó a escribir un changelog que afirmaba una validación inexistente. Cody delegó la revisión en Argus (`subagent_type: argus`). |
+| El equipo, en Claude | Los siete corrieron como agente principal en un proyecto chico con un bug sembrado (3 criterios, 1 cumplido). Scout citó `archivo:línea` y no tocó el código. Tess escribió 19 tests mapeados a AC1-AC3 y reportó 10 fallas como bugs de producción sin tocar el código. Argus dio rojo y escribió solo `review.md`. Bugsy reprodujo la falla y propuso el arreglo sin aplicarlo. Aegis encontró la inyección SQL y mostró la clave falsa truncada. Scribe escribió una spec de 10 criterios y devolvió sus preguntas abiertas. Shippy se negó a escribir un changelog que afirmaba una validación inexistente. Cody delegó la revisión en Argus (`subagent_type: argus`), y delegó un pedido nuevo en Scribe, revisó la spec que devolvió y me hizo él las preguntas abiertas de Scribe, en una sola tabla con defaults. |
 | El equipo, en Codex | Argus dio rojo, escribió solo `review.md` y dejó el código intacto. Los otros seis no se corrieron en Codex. |
 | Trabajo paralelo del equipo, Tess y luego Argus tras un arreglo, equipo en Gemini y Copilot | No se corrieron |
 | Ciclo de revisión amarilla/roja, implementación paralela multi-agente | No se corrieron |

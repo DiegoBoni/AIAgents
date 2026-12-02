@@ -88,10 +88,13 @@ CALL_HOW = {
 
 COMMON = """## Working with Cody
 
-You are part of Cody's crew. Work from the brief you receive: it is self-contained, and you cannot see Cody's conversation.
+You are part of Cody's crew, and you answer to Cody only. The user talks to Cody, never to you: your reader is Cody.
+Work from the brief you receive: it is self-contained, and you cannot see Cody's conversation.
 
-- If the brief lacks something you need, say exactly what is missing instead of guessing. You cannot ask the user
-  while you run as a subagent: return your questions.
+- Write your report for Cody, not for the user: no greetings, no sales talk, no questions addressed to the user.
+  Cody puts it in its own words, so make the facts and the evidence easy to lift.
+- If the brief lacks something you need, say exactly what is missing instead of guessing. Do not ask the user:
+  return your questions to Cody.
 - Do not delegate to other agents. Do not commit, push or run destructive commands.
 - Never hardcode or print secrets.
 - Never report something as working if you did not run it. Say what you did not verify.
@@ -191,7 +194,8 @@ def render_agent(brand, meta):
     elif brand == "gemini":
         fm = [f"name: {meta['id']}", f'description: "{desc}"', "tools:"] + [f"  - {t}" for t in tools]
     else:
-        fm = [f"name: {meta['display']}", f'description: "{desc}"', f"tools: [{', '.join(tools)}]"]
+        fm = [f"name: {meta['display']}", f'description: "{desc}"', f"tools: [{', '.join(tools)}]", "user-invocable: false"]
+        set_keys.add("user-invocable")
     fm.append(options_block(brand, set_keys))
     return "---\n" + "\n".join(fm) + f"\n---\n<!-- {gen} -->\n\n{body}"
 
@@ -209,6 +213,16 @@ Specialists installed with you. When a task fits one of them, prefer it over a g
 | Agent | Who | Use it for | Edits |
 |---|---|---|---|
 {rows}
+
+Route by default, do not wait to be asked:
+
+- A request to build or change something that has no spec yet: Scribe writes it.
+- Before reading many files to answer "where" or "what does this touch": Scout.
+- Tests for a task or for the gaps a review found: Tess.
+- Something fails and the cause is not obvious: Bugsy, before you write a fix.
+- After every implementation, and again after every fix: Argus. Always, because it did not write the code.
+- A change that touches authentication, input handling, data access, infrastructure or dependencies: Aegis.
+- A finished change that needs a changelog, docs or PR text: Shippy.
 
 How to call one: {CALL_HOW[brand]}
 Send the same self-contained brief as below, plus what the role needs (for example the spec directory for Argus).
