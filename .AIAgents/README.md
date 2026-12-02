@@ -16,6 +16,7 @@ Supports four AI agents: Claude, Codex, Gemini, and GitHub Copilot.
 .AIAgents/
 ├── COMMANDS.md                    # Command reference (legacy)
 ├── ROUTING.md                     # Agent-to-folder mapping
+├── KRAKBOT.md                     # KrakBot guide: settings, memory, Engram
 │
 ├── _shared/templates/             # Base templates
 │   ├── project-context-template.md
@@ -121,6 +122,8 @@ independent tasks to other agents and verifies their work. When you change its b
 
 On Gemini, KrakBot writes code even though the other Gemini skills and commands are analysis-only.
 
+📖 Full guide (settings you can change, memory, Engram): [KRAKBOT.md](KRAKBOT.md)
+
 Run KrakBot as the **main agent** of the session. If you ask Claude to "use krakbot", it runs as a subagent: you only see
 its final report and cannot talk to it while it works. Each agent file lists its other options (model, tools, and so on)
 commented out, ready to uncomment.
@@ -185,6 +188,7 @@ Compatible con cuatro agentes de IA: Claude, Codex, Gemini y GitHub Copilot.
 .AIAgents/
 ├── COMMANDS.md                    # Referencia de comandos (legacy)
 ├── ROUTING.md                     # Mapeo de agente a carpeta
+├── KRAKBOT.md                     # Guía de KrakBot: ajustes, memoria, Engram
 │
 ├── _shared/templates/             # Plantillas base
 │   ├── project-context-template.md
@@ -289,6 +293,8 @@ tareas independientes a otros agentes y verifica su trabajo. Si cambiás su comp
 | Copilot | `.github/agents/krakbot.agent.md` | Selector de agentes | Tool `agent`, donde la superficie lo permita |
 
 En Gemini, KrakBot escribe código aunque las demás skills y comandos de Gemini son solo de análisis.
+
+📖 Guía completa (ajustes, memoria, Engram): [KRAKBOT.md](KRAKBOT.md)
 
 Usá KrakBot como **agente principal** de la sesión. Si le pedís a Claude "usá krakbot", corre como subagente: solo ves su
 informe final y no podés hablarle mientras trabaja. Cada archivo de agente trae sus otras opciones (modelo, tools, etc.)

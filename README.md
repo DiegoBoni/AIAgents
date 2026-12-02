@@ -189,6 +189,8 @@ KrakBot works with **SDD (spec-driven development)** using the same workflow ste
 Handoff between brands goes through `.ai/current` and `specs/`. KrakBot runs another vendor's CLI only
 if you ask for it.
 
+📖 Full guide (settings you can change, memory, Engram): [`.AIAgents/KRAKBOT.md`](.AIAgents/KRAKBOT.md)
+
 ---
 
 ## Recommended workflow
@@ -358,6 +360,7 @@ Switch to another spec: `/switch`
 .AIAgents/
 ├── COMMANDS.md
 ├── ROUTING.md
+├── KRAKBOT.md
 ├── _shared/
 │   └── templates/
 │       ├── project-context-template.md

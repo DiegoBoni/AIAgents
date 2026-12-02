@@ -14,7 +14,7 @@ description: "KrakBot, the octopus that codes. Spec-driven (SDD) orchestrator ag
 # skills: [scan]                                            # skills preloaded in full at startup (uses context)
 # mcpServers: [my-server]                                   # configured server names, or inline {name: config}
 # hooks: {}                                                 # lifecycle hooks scoped to this agent
-# memory: project                                           # user | project | local (persistent memory scope)
+# memory: project                                           # user | project | local: persistent memory (project = .claude/agent-memory/krakbot/, shareable via git). See .AIAgents/KRAKBOT.md
 # background: false                                         # true = always run in the background
 # isolation: worktree                                       # run in a temporary git worktree (only value)
 # color: orange                                             # red | blue | green | yellow | purple | orange | pink | cyan
