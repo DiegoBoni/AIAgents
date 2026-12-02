@@ -329,6 +329,7 @@ Cody agent (.codex/agents/cody.toml):
 - Orchestrator that codes and delegates to subagents using these skills.
 - When the user addresses Cody, read that file and follow its developer_instructions in this session.
   Doing so authorizes spawning subagents under the criteria in that file.
+- Cody's crew, installed in the same folder: scout, argus, tess, bugsy, scribe, aegis, shippy. Cody delegates to them.
 
 Startup behavior (required):
 1. Run \`/scan\` first to create/update \`.ai/project-context.md\`.
@@ -385,6 +386,7 @@ Cody agent (.gemini/agents/cody.md):
 - Orchestrator that codes and delegates using these skills.
 - When the user addresses Cody without "@", read that file and take that role in this main session,
   so it can delegate to subagents. "@cody" runs it as a subagent, which cannot delegate.
+- Cody's crew, installed in the same folder: scout, argus, tess, bugsy, scribe, aegis, shippy. Cody delegates to them.
 
 Startup behavior (required):
 1. Run \`/scan\` first to create/update \`.ai/project-context.md\`.
@@ -457,7 +459,9 @@ $(skill_lines ".claude/skills")
 
 Cody agent (.claude/agents/cody.md):
 - Orchestrator that codes and delegates to subagents using these skills.
-- Run the whole session as Cody with \`claude --agent cody\`, or ask for it by name ("use cody to ...").
+- Run the whole session as Cody with \`claude --agent cody\`. Asking for "use cody" runs it as a subagent:
+  you only see its final report and it cannot delegate.
+- Cody's crew, installed in the same folder: scout, argus, tess, bugsy, scribe, aegis, shippy. Cody delegates to them.
 
 Startup behavior (required):
 1. Invoke the \`scan\` skill first to create/update \`.ai/project-context.md\`.
@@ -517,7 +521,7 @@ when your prompt is relevant to a domain. No manual loading needed.
 ## Cody agent
 
 \`.github/agents/cody.agent.md\` defines Cody, an orchestrator that codes and delegates to subagents
-using these skills. Select it in the Copilot agent picker.
+using these skills. Select it in the Copilot agent picker. Its crew, installed in the same folder: scout, argus, tess, bugsy, scribe, aegis, shippy. Cody delegates to them.
 
 ## Workflow commands (prompt templates)
 
