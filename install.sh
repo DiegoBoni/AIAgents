@@ -146,7 +146,8 @@ if [[ "$AGENT" == "copilot" || "$AGENT" == "all" ]]; then
 echo "    Copilot : pick Cody in the agent picker"
 fi
 echo "  Its crew is installed with it: Artemis 🔭 Argus 🔎 Heracles 🧪 Ariadne 🐛 Clio 📝 Aegis 🔒 Keryx 📣 (Cody calls them for you)."
-echo "  Its model, tools and other options are commented out in its agent file: uncomment to change them."
+echo "  Set Cody up to your liking: run cody-config (model, limits, tools, default agent, and tuning of the crew to your project)."
+echo "  The same options are commented out in each agent file if you prefer to edit by hand."
 echo ""
 case "${MEMORY:-project}" in
   project)

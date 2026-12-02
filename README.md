@@ -271,9 +271,13 @@ Run Cody as the **main agent** of the session. If you ask Claude to "use cody", 
 its final report, you cannot talk to it while it works, and it may not be able to delegate.
 
 Cody asks your name once and remembers it (memory: project files, Engram or none, chosen in the installer), and is
-creative and icon-rich by default (`style=plain` to quiet it). Both live in `.ai/cody.config`. Each agent file lists its
-other options (model, tools, and so on) commented out, ready to uncomment. The crew files are generated from one source
-each by `.AIAgents/scripts/build-agents.py`.
+creative and icon-rich by default (`style=plain` to quiet it). Both live in `.ai/cody.config`.
+
+**Make it yours with `/cody-config`.** A wizard sets Cody's model, effort, limits, tools, memory and style, can make him the
+default agent, then asks about your project (priority, stage, tests, team) and proposes settings for each crew agent. You
+confirm one table before anything changes, and your answers are saved in `.ai/crew.config` so `cody-config apply` brings them
+back after a reinstall. Prefer to edit by hand? Each agent file lists its options commented out, ready to uncomment. The crew
+files are generated from one source each by `.AIAgents/scripts/build-agents.py`.
 
 Cody follows **SDD (spec-driven development)** with the same workflow steps: it reads `.ai/current` and the spec files
 to know the current stage, so it can resume; every task lists the acceptance criteria it covers and keeps its status in

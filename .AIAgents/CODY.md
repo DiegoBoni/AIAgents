@@ -119,8 +119,54 @@ script. Cody itself is written by hand; only its "Your crew" block is generated.
 
 ## Make it yours
 
-Two places to tune it: the settings of its agent file (below), and `.ai/cody.config` for memory and style (see
-"Memory and your name" and "Style").
+The easy way is the `cody-config` wizard (below). You can also edit the settings of the agent files by hand
+("By hand"), and `.ai/cody.config` holds memory and style (see "Memory and your name" and "Style").
+
+### The easy way: `cody-config`
+
+A wizard that sets Cody up and then tunes the crew to your project, without opening an agent file.
+
+| Tool | How to run it |
+|---|---|
+| Claude | `/cody-config`, or ask Cody: "run cody-config" |
+| Codex, Gemini | `/cody-config`, or ask Cody: "run cody-config" |
+| Copilot | open `.copilot/commands/cody-config.md` and paste it into Copilot Chat (Agent mode) |
+
+Arguments: none (full wizard), `cody` (only Cody), `crew` (only the crew), `show` (print what is set, change nothing),
+`apply` (replay your saved settings after a reinstall).
+
+**Part 1, Cody's settings.** It asks in short rounds, with a recommendation each time and "keep the default" always
+available: model, reasoning effort, limits (turns, minutes), tools (everything, no web, custom), permission mode
+(Claude), style, memory, and whether every session should start as Cody. A last, optional round goes through every
+remaining setting (hooks, MCP servers, preloaded skills, worktree isolation and so on).
+
+**Part 2, the crew.** It asks about the project: what matters most (economy, balanced, quality), the stage (prototype,
+production, regulated data), how good the tests are, solo or team, and how much freedom the crew gets. From those it
+proposes a model and effort for each of the seven agents, for example Aegis on the strongest setting for regulated
+data, or no cheap shortcuts for Heracles when tests are scarce. It can also turn an agent off if you do not want it.
+
+**Nothing changes before you confirm.** It shows one table (agent, setting, now, proposed, why), you accept all, some
+or none, and only then does it edit. Afterwards it re-reads every file it touched. It never adds an edit or shell tool
+to a read-only agent, never writes secrets, and never offers "never ask" permission modes.
+
+**The default agent.** On Claude it sets `"agent": "cody"` in `.claude/settings.json` (shared) or `settings.local.json`
+(just you): verified, the session starts as Cody. Codex, Gemini and Copilot have no such setting, so the wizard adds
+an instruction to `AGENTS.md`, `GEMINI.md` or `.github/copilot-instructions.md`. That is an instruction the model
+follows, not a switch.
+
+**It remembers.** Your answers go to `.ai/crew.config` (commit it). The installer overwrites agent files with the
+factory version, so after an update run `cody-config apply` and your settings come back. Cody reads the profile in that
+file when routing: regulated means Aegis reviews every change, few tests means Heracles tests every task, solo means
+Keryx only when asked. What you ask for in a session always wins. Cody never changes a setting by himself: he may offer
+a re-tune when the project changes, once.
+
+Each tool asks you before it lets an agent edit its own agent folder (`.claude/`, `.codex/`). That prompt is expected:
+approve it. If you cannot (a non-interactive run), the wizard writes what it can, records the rest in
+`.ai/crew.config` and tells you.
+
+### By hand
+
+Two places to tune it: the settings of its agent file (below), and `.ai/cody.config` for memory and style.
 
 The top of each agent file has an **Optional settings** block, commented out. Uncomment a line to change it. Only
 `name` and `description` are required. This table maps what you may want to the setting that does it:
@@ -223,11 +269,12 @@ only launches another vendor's CLI if you ask it to.
 |---|---|
 | Claude | Full SDD run with both approval stops, 14 passing tests, independent green review |
 | Codex | Resumed from Claude's artifacts and handled a requirement change by updating the spec first |
-| Gemini, Copilot | Not run (CLIs not available when it was built). Formats follow each vendor's docs |
+| Gemini, Copilot | Not run (no Gemini CLI or Copilot available when it was built). Formats follow each vendor's docs. Gemini CLI: Google announced it stops serving free and consumer accounts on 2026-06-18 in favour of Antigravity CLI (`agy`); enterprise licenses and paid API keys continue. Antigravity reads agents from `.agents/agents/` with a different front matter (other tool names, no `max_turns`), so the `.gemini/` files here do not apply to it |
 | Name, memory and style | Claude: asks the name, saves it, greets you in a new session; `none`, `plain` and Engram-not-connected behave as described. Codex: asks the name. |
 | Engram connected, Gemini and Copilot memory | Not run |
 | The crew, on Claude | Each of the seven ran as the main agent on a small project with a seeded bug (3 criteria, 1 met). Artemis cited `file:line` and left code untouched. Heracles wrote tests mapped to AC1-AC3 (14 in the last run, 8 of them failing on the seeded bugs) and reported those failures as production bugs without touching the code. Argus gave red and wrote only `review.md`. Ariadne reproduced the failure and proposed the fix without applying it. Aegis found the SQL injection and showed the fake key truncated. Clio wrote a 10-criterion spec and returned its open questions. Keryx would not claim validation that did not exist: its changelog lists AC2 and AC3 under "Known gaps", its PR draft marks them not implemented, and it made no commit. Cody delegated the review to Argus (`subagent_type: argus`), and delegated a new request to Clio, checked the spec it returned and asked me Clio's open questions itself, as one table with defaults. |
 | The crew, on Codex | Argus gave red, wrote only `review.md` and left the code untouched. The other six were not run on Codex. |
+| `cody-config` | Claude: the wizard asked and proposed the right table from preset answers (Cody, all seven agents, default agent, turning Keryx off). Applied to copies of the agent files outside `.claude/`: only the intended lines changed, read-only agents kept their tools, existing JSON keys survived, and `apply` after a simulated reinstall gave byte-identical files. `"agent": "cody"` starts the session as Cody, and `Agent(keryx)` in `permissions.deny` blocks that agent: both verified. Codex: wrote `.ai/` and the default-agent block, and recorded the rest because its sandbox protects `.codex/`. Not run: the edits inside `.claude/` and `.codex/` themselves (headless runs cannot approve the prompt), Gemini, Copilot, and Cody using the profile while routing. |
 | Parallel crew work, Heracles then Argus after a fix, Gemini and Copilot crew | Not run |
 | Amber/red review loop, parallel multi-agent implementation | Not run |
 
@@ -336,8 +383,54 @@ script. Cody se escribe a mano; solo su bloque "Your crew" se genera.
 
 ## Ajustalo a tu gusto
 
-Hay dos lugares para ajustarlo: las opciones de su archivo de agente (abajo) y `.ai/cody.config` para memoria y estilo
-(ver "Memoria y tu nombre" y "Estilo").
+La forma fácil es el asistente `cody-config` (abajo). También podés editar a mano los ajustes de los archivos de agente
+("A mano"), y `.ai/cody.config` guarda memoria y estilo (ver "Memoria y tu nombre" y "Estilo").
+
+### La forma fácil: `cody-config`
+
+Un asistente que configura a Cody y después ajusta el equipo a tu proyecto, sin abrir ningún archivo de agente.
+
+| Herramienta | Cómo correrlo |
+|---|---|
+| Claude | `/cody-config`, o pedile a Cody: "corré cody-config" |
+| Codex, Gemini | `/cody-config`, o pedile a Cody: "corré cody-config" |
+| Copilot | abrí `.copilot/commands/cody-config.md` y pegalo en Copilot Chat (modo Agent) |
+
+Argumentos: ninguno (asistente completo), `cody` (solo Cody), `crew` (solo el equipo), `show` (muestra lo configurado,
+no cambia nada), `apply` (reaplica tus ajustes guardados después de reinstalar).
+
+**Parte 1, los ajustes de Cody.** Pregunta en rondas cortas, con una recomendación cada vez y "dejar el valor por
+defecto" siempre disponible: modelo, esfuerzo de razonamiento, límites (turnos, minutos), tools (todas, sin web,
+personalizado), modo de permisos (Claude), estilo, memoria, y si cada sesión debe arrancar como Cody. Una última ronda
+opcional repasa cada ajuste restante (hooks, servidores MCP, skills precargadas, aislamiento en worktree, etc.).
+
+**Parte 2, el equipo.** Pregunta por el proyecto: qué importa más (economía, equilibrio, calidad), la etapa (prototipo,
+producción, datos regulados), qué tan buenos son los tests, si trabajás solo o en equipo y cuánta libertad tiene el
+equipo. Con eso propone modelo y esfuerzo para cada uno de los siete agentes, por ejemplo Aegis en lo más fuerte si hay
+datos regulados, o sin atajos baratos para Heracles si hay pocos tests. También puede apagar un agente si no lo querés.
+
+**Nada cambia antes de que confirmes.** Muestra una tabla (agente, ajuste, ahora, propuesto, por qué), aceptás todo,
+una parte o nada, y recién ahí edita. Después relee cada archivo que tocó. Nunca le agrega una tool de edición o de
+shell a un agente de solo lectura, nunca escribe secretos y nunca ofrece modos de permiso de "no preguntar nunca".
+
+**El agente por defecto.** En Claude pone `"agent": "cody"` en `.claude/settings.json` (compartido) o en
+`settings.local.json` (solo vos): verificado, la sesión arranca como Cody. Codex, Gemini y Copilot no tienen ese ajuste,
+así que el asistente agrega una instrucción en `AGENTS.md`, `GEMINI.md` o `.github/copilot-instructions.md`. Es una
+instrucción que el modelo sigue, no un interruptor.
+
+**Se acuerda.** Tus respuestas van a `.ai/crew.config` (commiteálo). El instalador pisa los archivos de agente con la
+versión de fábrica, así que después de actualizar corré `cody-config apply` y tus ajustes vuelven. Cody lee el perfil de
+ese archivo al enrutar: regulado significa que Aegis revisa cada cambio, pocos tests que Heracles prueba cada tarea,
+solo que Keryx únicamente si se lo pedís. Lo que pidas en una sesión siempre manda. Cody nunca cambia un ajuste por su
+cuenta: puede ofrecer un reajuste cuando el proyecto cambia, una sola vez.
+
+Cada herramienta te pide permiso antes de dejar que un agente edite su propia carpeta de agentes (`.claude/`,
+`.codex/`). Ese aviso es normal: aprobalo. Si no podés (una corrida no interactiva), el asistente escribe lo que puede,
+anota el resto en `.ai/crew.config` y te avisa.
+
+### A mano
+
+Hay dos lugares para ajustarlo: las opciones de su archivo de agente (abajo) y `.ai/cody.config` para memoria y estilo.
 
 Arriba de cada archivo de agente hay un bloque **Optional settings**, comentado. Descomentá una línea para cambiarla.
 Solo `name` y `description` son obligatorios. Esta tabla relaciona lo que querés con el ajuste que lo hace:
@@ -443,10 +536,11 @@ otro proveedor si se lo pedís.
 |---|---|
 | Claude | Corrida SDD completa con las dos pausas de aprobación, 14 tests en verde, revisión independiente verde |
 | Codex | Retomó desde los artefactos de Claude y manejó un cambio de requisito actualizando primero la spec |
-| Gemini, Copilot | No se corrieron (no había esos CLIs al construirlo). Los formatos siguen la doc de cada proveedor |
+| Gemini, Copilot | No se corrieron (no había Gemini CLI ni Copilot al construirlo). Los formatos siguen la doc de cada proveedor. Gemini CLI: Google anunció que deja de atender cuentas gratuitas y de consumo el 2026-06-18 a favor de Antigravity CLI (`agy`); las licencias enterprise y las API keys pagas siguen. Antigravity lee los agentes de `.agents/agents/` con otro front matter (otros nombres de tools, sin `max_turns`), así que los archivos de `.gemini/` de acá no le sirven |
 | Nombre, memoria y estilo | Claude: pregunta el nombre, lo guarda y te saluda en una sesión nueva; `none`, `plain` y Engram sin conectar se comportan como se describe. Codex: pregunta el nombre. |
 | Engram conectado, memoria en Gemini y Copilot | No se corrieron |
 | El equipo, en Claude | Los siete corrieron como agente principal en un proyecto chico con un bug sembrado (3 criterios, 1 cumplido). Artemis citó `archivo:línea` y no tocó el código. Heracles escribió tests mapeados a AC1-AC3 (14 en la última corrida, 8 fallando por los bugs sembrados) y reportó esas fallas como bugs de producción sin tocar el código. Argus dio rojo y escribió solo `review.md`. Ariadne reprodujo la falla y propuso el arreglo sin aplicarlo. Aegis encontró la inyección SQL y mostró la clave falsa truncada. Clio escribió una spec de 10 criterios y devolvió sus preguntas abiertas. Keryx no quiso afirmar una validación inexistente: su changelog lista AC2 y AC3 en "Known gaps", su borrador de PR los marca como no implementados, y no hizo commit. Cody delegó la revisión en Argus (`subagent_type: argus`), y delegó un pedido nuevo en Clio, revisó la spec que devolvió y me hizo él las preguntas abiertas de Clio, en una sola tabla con defaults. |
 | El equipo, en Codex | Argus dio rojo, escribió solo `review.md` y dejó el código intacto. Los otros seis no se corrieron en Codex. |
+| `cody-config` | Claude: el asistente preguntó y propuso la tabla correcta a partir de respuestas dadas de antemano (Cody, los siete agentes, agente por defecto, apagar a Keryx). Aplicado sobre copias de los archivos de agente fuera de `.claude/`: solo cambiaron las líneas previstas, los agentes de solo lectura conservaron sus tools, las claves JSON existentes se mantuvieron y `apply` tras una reinstalación simulada dio archivos idénticos byte a byte. `"agent": "cody"` arranca la sesión como Cody y `Agent(keryx)` en `permissions.deny` bloquea a ese agente: ambos verificados. Codex: escribió `.ai/` y el bloque de agente por defecto, y anotó el resto porque su sandbox protege `.codex/`. No se corrió: las ediciones dentro de `.claude/` y `.codex/` en sí (las corridas sin interfaz no pueden aprobar el aviso), Gemini, Copilot, y Cody usando el perfil al enrutar. |
 | Trabajo paralelo del equipo, Heracles y luego Argus tras un arreglo, equipo en Gemini y Copilot | No se corrieron |
 | Ciclo de revisión amarilla/roja, implementación paralela multi-agente | No se corrieron |

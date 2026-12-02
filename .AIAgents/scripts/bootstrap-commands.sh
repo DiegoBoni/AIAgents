@@ -351,6 +351,7 @@ Navigation:
 - \`/status\`      → pipeline snapshot — stage, task counts, next step
 - \`/switch\`      → change active spec without re-running /spec
 - \`/fix\`         → minimal bug fix; add --trace for specs/bugs/<slug>/ traceability
+- \`/cody-config\` → set up Cody and tune his crew: model, limits, tools, default agent
 
 Multi-agent workflow:
 - Spec phase (/spec + /plan) → best handled by an analysis-focused agent (Gemini, Claude)
@@ -408,6 +409,7 @@ Navigation:
 - \`/status\`      → pipeline snapshot with risk assessment
 - \`/switch\`      → change active spec; highlights outstanding review issues on switch
 - \`/fix\`         → root cause analysis + recommendation; add --trace for bug specs
+- \`/cody-config\` → set up Cody and tune his crew: model, limits, tools, default agent
 
 Multi-agent workflow:
 - Spec phase (/spec) → Gemini preferred — surfaces hidden requirements and risks
@@ -453,6 +455,7 @@ Workflow skills — invoke by name to execute a pipeline step:
 - switch       → change active spec without re-running spec
 - mkskill      → create or update a project-specific skill
 - harness      → configure Claude Code hooks and permissions
+- cody-config  → set up Cody and tune his crew: model, limits, tools, default agent
 
 Domain skills — load only the skill matching your current task:
 $(skill_lines ".claude/skills")
@@ -536,6 +539,7 @@ Copilot Chat to execute the workflow step.
 - \`.copilot/commands/fix.md\`       → minimal bug fix (add --trace for traceability)
 - \`.copilot/commands/status.md\`    → pipeline snapshot — stage, task counts, next step
 - \`.copilot/commands/switch.md\`    → change active spec without re-running spec
+- \`.copilot/commands/cody-config.md\` → set up Cody and tune his crew: model, limits, tools
 
 ## Startup behavior (required)
 
@@ -580,6 +584,11 @@ fi
 
 ensure_project_context
 ensure_cody_config
+
+if [[ -f "$REPO_PATH/.ai/crew.config" ]]; then
+  echo "Found .ai/crew.config: the agent files above were reset to the factory version."
+  echo "  To bring your settings back, ask Cody to run cody-config with the argument: apply"
+fi
 
 echo "Done. Installed in $REPO_PATH:"
 echo "  .claude/   .codex/   .gemini/   .copilot/commands/   .github/skills/   .github/agents/   .github/copilot-instructions.md   .ai/project-context.md   .ai/cody.config"
