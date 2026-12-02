@@ -18,6 +18,7 @@ Supports four AI agents: Claude, Codex, Gemini, and GitHub Copilot.
 ├── ROUTING.md                     # Agent-to-folder mapping
 ├── CODY.md                     # Cody guide: settings, memory, Engram
 │
+├── _shared/agents/src/            # One source per crew agent (artemis, argus, heracles, ...)
 ├── _shared/templates/             # Base templates
 │   ├── project-context-template.md
 │   ├── command-template.md
@@ -67,7 +68,8 @@ Supports four AI agents: Claude, Codex, Gemini, and GitHub Copilot.
 │   └── skills/                    # Domain skills (model-agnostic, YAML frontmatter)
 │
 └── scripts/
-    └── bootstrap-commands.sh
+    ├── bootstrap-commands.sh
+    └── build-agents.py            # Generates the crew agents for every brand
 ```
 
 ### Workflow skills
@@ -125,7 +127,10 @@ On Gemini, Cody writes code even though the other Gemini skills and commands are
 Cody asks the developer's name once and remembers it. Memory is chosen in the installer (`--memory project|engram|none`,
 stored in `.ai/cody.config` with `style=creative|plain`).
 
-📖 Full guide (settings you can change, memory, Engram): [CODY.md](CODY.md)
+Cody comes with a crew of seven specialists (Artemis, Clio, Heracles, Ariadne, Argus, Aegis, Keryx), installed next to it and
+generated from `_shared/agents/src/` with `scripts/build-agents.py`.
+
+📖 Full guide (the crew, settings you can change, memory, Engram): [CODY.md](CODY.md)
 
 Run Cody as the **main agent** of the session. If you ask Claude to "use cody", it runs as a subagent: you only see
 its final report and cannot talk to it while it works. Each agent file lists its other options (model, tools, and so on)
@@ -193,6 +198,7 @@ Compatible con cuatro agentes de IA: Claude, Codex, Gemini y GitHub Copilot.
 ├── ROUTING.md                     # Mapeo de agente a carpeta
 ├── CODY.md                     # Guía de Cody: ajustes, memoria, Engram
 │
+├── _shared/agents/src/            # Una fuente por agente del equipo (artemis, argus, heracles, ...)
 ├── _shared/templates/             # Plantillas base
 │   ├── project-context-template.md
 │   ├── command-template.md
@@ -242,7 +248,8 @@ Compatible con cuatro agentes de IA: Claude, Codex, Gemini y GitHub Copilot.
 │   └── skills/                    # Skills por dominio (model-agnostic, con frontmatter YAML)
 │
 └── scripts/
-    └── bootstrap-commands.sh
+    ├── bootstrap-commands.sh
+    └── build-agents.py            # Generates the crew agents for every brand
 ```
 
 ### Skills de workflow
@@ -300,7 +307,10 @@ En Gemini, Cody escribe código aunque las demás skills y comandos de Gemini so
 Cody pregunta el nombre del desarrollador una vez y lo recuerda. La memoria se elige en el instalador
 (`--memory project|engram|none`, guardada en `.ai/cody.config` junto con `style=creative|plain`).
 
-📖 Guía completa (ajustes, memoria, Engram): [CODY.md](CODY.md)
+Cody viene con un equipo de siete especialistas (Artemis, Clio, Heracles, Ariadne, Argus, Aegis, Keryx), instalados junto a él y
+generados desde `_shared/agents/src/` con `scripts/build-agents.py`.
+
+📖 Guía completa (el equipo, ajustes, memoria, Engram): [CODY.md](CODY.md)
 
 Usá Cody como **agente principal** de la sesión. Si le pedís a Claude "usá cody", corre como subagente: solo ves su
 informe final y no podés hablarle mientras trabaja. Cada archivo de agente trae sus otras opciones (modelo, tools, etc.)

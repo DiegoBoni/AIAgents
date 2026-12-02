@@ -145,6 +145,7 @@ fi
 if [[ "$AGENT" == "copilot" || "$AGENT" == "all" ]]; then
 echo "    Copilot : pick Cody in the agent picker"
 fi
+echo "  Its crew is installed with it: Artemis 🔭 Argus 🔎 Heracles 🧪 Ariadne 🐛 Clio 📝 Aegis 🔒 Keryx 📣 (Cody calls them for you)."
 echo "  Its model, tools and other options are commented out in its agent file: uncomment to change them."
 echo ""
 case "${MEMORY:-project}" in
