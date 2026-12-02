@@ -114,12 +114,16 @@ independent tasks to other agents and verifies their work. When you change its b
 
 | Brand | Installs to | How to call it | Delegation |
 |---|---|---|---|
-| Claude | `.claude/agents/krakbot.md` | `claude --agent krakbot`, or "use krakbot to ..." | Agent tool |
+| Claude | `.claude/agents/krakbot.md` | `claude --agent krakbot`, or `"agent": "krakbot"` in `.claude/settings.json` | Agent tool |
 | Codex | `.codex/agents/krakbot.toml` | "KrakBot, ..." | Codex subagents |
 | Gemini | `.gemini/agents/krakbot.md` | "KrakBot, ..." (without `@`) | Main session only: subagents cannot call other agents |
 | Copilot | `.github/agents/krakbot.agent.md` | Agent picker | `agent` tool, where the surface allows it |
 
 On Gemini, KrakBot writes code even though the other Gemini skills and commands are analysis-only.
+
+Run KrakBot as the **main agent** of the session. If you ask Claude to "use krakbot", it runs as a subagent: you only see
+its final report and cannot talk to it while it works. Each agent file lists its other options (model, tools, and so on)
+commented out, ready to uncomment.
 
 **SDD:** KrakBot runs the workflow steps as spec-driven development. It finds the stage from `.ai/current` and the spec files,
 stops for approval after the spec and after plan + tasks (you can waive both), links each task to its acceptance criteria,
@@ -279,12 +283,16 @@ tareas independientes a otros agentes y verifica su trabajo. Si cambiás su comp
 
 | Marca | Se instala en | Cómo llamarlo | Delegación |
 |---|---|---|---|
-| Claude | `.claude/agents/krakbot.md` | `claude --agent krakbot`, o "usá krakbot para ..." | Tool Agent |
+| Claude | `.claude/agents/krakbot.md` | `claude --agent krakbot`, o `"agent": "krakbot"` en `.claude/settings.json` | Tool Agent |
 | Codex | `.codex/agents/krakbot.toml` | "KrakBot, ..." | Subagentes de Codex |
 | Gemini | `.gemini/agents/krakbot.md` | "KrakBot, ..." (sin `@`) | Solo desde la sesión principal: un subagente no puede llamar a otros agentes |
 | Copilot | `.github/agents/krakbot.agent.md` | Selector de agentes | Tool `agent`, donde la superficie lo permita |
 
 En Gemini, KrakBot escribe código aunque las demás skills y comandos de Gemini son solo de análisis.
+
+Usá KrakBot como **agente principal** de la sesión. Si le pedís a Claude "usá krakbot", corre como subagente: solo ves su
+informe final y no podés hablarle mientras trabaja. Cada archivo de agente trae sus otras opciones (modelo, tools, etc.)
+comentadas, listas para descomentar.
 
 **SDD:** KrakBot ejecuta los pasos del workflow como desarrollo guiado por specs. Deduce la etapa desde `.ai/current` y los archivos
 de la spec, frena para pedir aprobación después de la spec y después de plan + tasks (podés omitir ambas), vincula cada tarea con sus

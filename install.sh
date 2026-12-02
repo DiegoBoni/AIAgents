@@ -75,7 +75,25 @@ echo "  4. Run /plan         →  architecture and phased implementation plan"
 echo "  5. Run /tasks        →  execution task list with dependencies"
 echo "  6. Run /implement    →  execute tasks domain-by-domain with progress tracking"
 echo ""
-echo "  KrakBot: the coding orchestrator agent is installed too (claude --agent krakbot, or ask for it by name)"
+echo "  KrakBot 🐙 (coding orchestrator agent) is installed too. Use it as the MAIN agent of the session,"
+echo "  not as a subagent: that way you can talk to it, see each step, approve the spec and plan,"
+echo "  and it can delegate work to other agents."
+if [[ "$AGENT" == "claude" || "$AGENT" == "all" ]]; then
+echo "    Claude  : claude --agent krakbot"
+echo "              or always on in this project: add \"agent\": \"krakbot\" to .claude/settings.json"
+echo "              (asking Claude to \"use krakbot\" runs it as a subagent: you only see its final report)"
+fi
+if [[ "$AGENT" == "codex" || "$AGENT" == "all" ]]; then
+echo "    Codex   : ask for it by name (\"KrakBot, add ...\")"
+fi
+if [[ "$AGENT" == "gemini" || "$AGENT" == "all" ]]; then
+echo "    Gemini  : ask for it by name without @ (\"KrakBot, add ...\"), so the main session delegates"
+fi
+if [[ "$AGENT" == "copilot" || "$AGENT" == "all" ]]; then
+echo "    Copilot : pick KrakBot in the agent picker"
+fi
+echo "  Its model, tools and other options are commented out in its agent file: uncomment to change them."
+echo ""
 echo "  Optional: /skill <name> <domain>  →  create a project-specific skill"
 echo "  Optional: /fix <desc> <file>      →  minimal bug fix without spec/plan/tasks"
 echo ""

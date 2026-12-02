@@ -170,10 +170,14 @@ skills, and delegates independent tasks to other agents, then checks their work.
 
 | Brand | Agent file | How to call it | Delegation |
 |---|---|---|---|
-| Claude | `.claude/agents/krakbot.md` | `claude --agent krakbot`, or "use krakbot to ..." | Agent tool |
+| Claude | `.claude/agents/krakbot.md` | `claude --agent krakbot`, or `"agent": "krakbot"` in `.claude/settings.json` | Agent tool |
 | Codex | `.codex/agents/krakbot.toml` | "KrakBot, ..." | Codex subagents |
 | Gemini | `.gemini/agents/krakbot.md` | "KrakBot, ..." (without `@`) | From the main session only: Gemini subagents cannot call other agents |
 | Copilot | `.github/agents/krakbot.agent.md` | Agent picker | `agent` tool, where the surface allows it |
+
+Run KrakBot as the **main agent** of the session. If you ask Claude to "use krakbot", it runs as a subagent:
+you only see its final report, you cannot talk to it while it works, and it may not be able to delegate. Each
+agent file lists its other options (model, tools, and so on) commented out, ready to uncomment.
 
 KrakBot works with **SDD (spec-driven development)** using the same workflow steps:
 
