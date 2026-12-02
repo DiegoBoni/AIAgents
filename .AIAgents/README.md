@@ -16,6 +16,7 @@ Supports four AI agents: Claude, Codex, Gemini, and GitHub Copilot.
 .AIAgents/
 ├── COMMANDS.md                    # Command reference (legacy)
 ├── ROUTING.md                     # Agent-to-folder mapping
+├── CODY.md                     # Cody guide: settings, memory, Engram
 │
 ├── _shared/templates/             # Base templates
 │   ├── project-context-template.md
@@ -105,23 +106,32 @@ All domain skills include YAML frontmatter (`name` + `description`) for native a
 | `testing`  | `[context.testing]`    |
 | `devops`   | `[context.devops]`     |
 
-### KrakBot 🐙 (agent)
+### Cody 🧑‍💻 (agent)
 
 > **Agents:** All four — one source file per brand in `<Brand>/agents/`
 
-KrakBot is the coding orchestrator: it implements with the workflow steps and domain skills, delegates
+Cody is the coding orchestrator: it implements with the workflow steps and domain skills, delegates
 independent tasks to other agents and verifies their work. When you change its behaviour, update all four files.
 
 | Brand | Installs to | How to call it | Delegation |
 |---|---|---|---|
-| Claude | `.claude/agents/krakbot.md` | `claude --agent krakbot`, or "use krakbot to ..." | Agent tool |
-| Codex | `.codex/agents/krakbot.toml` | "KrakBot, ..." | Codex subagents |
-| Gemini | `.gemini/agents/krakbot.md` | "KrakBot, ..." (without `@`) | Main session only: subagents cannot call other agents |
-| Copilot | `.github/agents/krakbot.agent.md` | Agent picker | `agent` tool, where the surface allows it |
+| Claude | `.claude/agents/cody.md` | `claude --agent cody`, or `"agent": "cody"` in `.claude/settings.json` | Agent tool |
+| Codex | `.codex/agents/cody.toml` | "Cody, ..." | Codex subagents |
+| Gemini | `.gemini/agents/cody.md` | "Cody, ..." (without `@`) | Main session only: subagents cannot call other agents |
+| Copilot | `.github/agents/cody.agent.md` | Agent picker | `agent` tool, where the surface allows it |
 
-On Gemini, KrakBot writes code even though the other Gemini skills and commands are analysis-only.
+On Gemini, Cody writes code even though the other Gemini skills and commands are analysis-only.
 
-**SDD:** KrakBot runs the workflow steps as spec-driven development. It finds the stage from `.ai/current` and the spec files,
+Cody asks the developer's name once and remembers it. Memory is chosen in the installer (`--memory project|engram|none`,
+stored in `.ai/cody.config` with `style=creative|plain`).
+
+📖 Full guide (settings you can change, memory, Engram): [CODY.md](CODY.md)
+
+Run Cody as the **main agent** of the session. If you ask Claude to "use cody", it runs as a subagent: you only see
+its final report and cannot talk to it while it works. Each agent file lists its other options (model, tools, and so on)
+commented out, ready to uncomment.
+
+**SDD:** Cody runs the workflow steps as spec-driven development. It finds the stage from `.ai/current` and the spec files,
 stops for approval after the spec and after plan + tasks (you can waive both), links each task to its acceptance criteria,
 keeps task status in `tasks.md`, loops on amber or red reviews, and updates the spec before the code when a requirement changes.
 
@@ -181,6 +191,7 @@ Compatible con cuatro agentes de IA: Claude, Codex, Gemini y GitHub Copilot.
 .AIAgents/
 ├── COMMANDS.md                    # Referencia de comandos (legacy)
 ├── ROUTING.md                     # Mapeo de agente a carpeta
+├── CODY.md                     # Guía de Cody: ajustes, memoria, Engram
 │
 ├── _shared/templates/             # Plantillas base
 │   ├── project-context-template.md
@@ -270,23 +281,32 @@ Todos los skills de dominio incluyen frontmatter YAML (`name` + `description`) p
 | `testing`  | `[context.testing]`    |
 | `devops`   | `[context.devops]`     |
 
-### KrakBot 🐙 (agente)
+### Cody 🧑‍💻 (agente)
 
 > **Agentes:** Los cuatro — un archivo fuente por marca en `<Marca>/agents/`
 
-KrakBot es el pulpo que programa: implementa con los pasos de workflow y las skills de dominio, delega
+Cody es el dev que programa: implementa con los pasos de workflow y las skills de dominio, delega
 tareas independientes a otros agentes y verifica su trabajo. Si cambiás su comportamiento, actualizá los cuatro archivos.
 
 | Marca | Se instala en | Cómo llamarlo | Delegación |
 |---|---|---|---|
-| Claude | `.claude/agents/krakbot.md` | `claude --agent krakbot`, o "usá krakbot para ..." | Tool Agent |
-| Codex | `.codex/agents/krakbot.toml` | "KrakBot, ..." | Subagentes de Codex |
-| Gemini | `.gemini/agents/krakbot.md` | "KrakBot, ..." (sin `@`) | Solo desde la sesión principal: un subagente no puede llamar a otros agentes |
-| Copilot | `.github/agents/krakbot.agent.md` | Selector de agentes | Tool `agent`, donde la superficie lo permita |
+| Claude | `.claude/agents/cody.md` | `claude --agent cody`, o `"agent": "cody"` en `.claude/settings.json` | Tool Agent |
+| Codex | `.codex/agents/cody.toml` | "Cody, ..." | Subagentes de Codex |
+| Gemini | `.gemini/agents/cody.md` | "Cody, ..." (sin `@`) | Solo desde la sesión principal: un subagente no puede llamar a otros agentes |
+| Copilot | `.github/agents/cody.agent.md` | Selector de agentes | Tool `agent`, donde la superficie lo permita |
 
-En Gemini, KrakBot escribe código aunque las demás skills y comandos de Gemini son solo de análisis.
+En Gemini, Cody escribe código aunque las demás skills y comandos de Gemini son solo de análisis.
 
-**SDD:** KrakBot ejecuta los pasos del workflow como desarrollo guiado por specs. Deduce la etapa desde `.ai/current` y los archivos
+Cody pregunta el nombre del desarrollador una vez y lo recuerda. La memoria se elige en el instalador
+(`--memory project|engram|none`, guardada en `.ai/cody.config` junto con `style=creative|plain`).
+
+📖 Guía completa (ajustes, memoria, Engram): [CODY.md](CODY.md)
+
+Usá Cody como **agente principal** de la sesión. Si le pedís a Claude "usá cody", corre como subagente: solo ves su
+informe final y no podés hablarle mientras trabaja. Cada archivo de agente trae sus otras opciones (modelo, tools, etc.)
+comentadas, listas para descomentar.
+
+**SDD:** Cody ejecuta los pasos del workflow como desarrollo guiado por specs. Deduce la etapa desde `.ai/current` y los archivos
 de la spec, frena para pedir aprobación después de la spec y después de plan + tasks (podés omitir ambas), vincula cada tarea con sus
 criterios de aceptación, guarda el estado en `tasks.md`, repite el ciclo si la revisión sale amarilla o roja, y cambia la spec antes
 que el código cuando cambia un requisito.
