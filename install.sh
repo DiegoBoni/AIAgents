@@ -7,7 +7,7 @@
 #   bash <(curl -fsSL https://raw.githubusercontent.com/DiegoBoni/AIAgents/main/install.sh) --agent all --mode link
 #   bash <(curl -fsSL https://raw.githubusercontent.com/DiegoBoni/AIAgents/main/install.sh) --memory engram
 #
-# Without --memory, the installer asks which memory KrakBot should use (when run from a terminal).
+# Without --memory, the installer asks which memory Cody should use (when run from a terminal).
 
 set -euo pipefail
 
@@ -65,11 +65,11 @@ ask_memory() {
 
   {
     echo ""
-    echo "  🐙 KrakBot memory: it can remember your name, decisions and gotchas between sessions."
+    echo "  🧑‍💻 Cody memory: it can remember your name, decisions and gotchas between sessions."
     echo ""
     echo "    1) Project memory  plain files in .ai/memory/, work in every tool, nothing to install  (default)"
     echo "    2) Engram          MCP memory server, SQLite in ~/.engram, needs the engram program"
-    echo "    3) None            KrakBot remembers nothing (and will not ask your name)"
+    echo "    3) None            Cody remembers nothing (and will not ask your name)"
     echo ""
   } >&2
 
@@ -128,32 +128,32 @@ echo "  4. Run /plan         →  architecture and phased implementation plan"
 echo "  5. Run /tasks        →  execution task list with dependencies"
 echo "  6. Run /implement    →  execute tasks domain-by-domain with progress tracking"
 echo ""
-echo "  KrakBot 🐙 (coding orchestrator agent) is installed too. Use it as the MAIN agent of the session,"
+echo "  Cody 🧑‍💻 (coding orchestrator agent) is installed too. Use it as the MAIN agent of the session,"
 echo "  not as a subagent: that way you can talk to it, see each step, approve the spec and plan,"
 echo "  and it can delegate work to other agents."
 if [[ "$AGENT" == "claude" || "$AGENT" == "all" ]]; then
-echo "    Claude  : claude --agent krakbot"
-echo "              or always on in this project: add \"agent\": \"krakbot\" to .claude/settings.json"
-echo "              (asking Claude to \"use krakbot\" runs it as a subagent: you only see its final report)"
+echo "    Claude  : claude --agent cody"
+echo "              or always on in this project: add \"agent\": \"cody\" to .claude/settings.json"
+echo "              (asking Claude to \"use cody\" runs it as a subagent: you only see its final report)"
 fi
 if [[ "$AGENT" == "codex" || "$AGENT" == "all" ]]; then
-echo "    Codex   : ask for it by name (\"KrakBot, add ...\")"
+echo "    Codex   : ask for it by name (\"Cody, add ...\")"
 fi
 if [[ "$AGENT" == "gemini" || "$AGENT" == "all" ]]; then
-echo "    Gemini  : ask for it by name without @ (\"KrakBot, add ...\"), so the main session delegates"
+echo "    Gemini  : ask for it by name without @ (\"Cody, add ...\"), so the main session delegates"
 fi
 if [[ "$AGENT" == "copilot" || "$AGENT" == "all" ]]; then
-echo "    Copilot : pick KrakBot in the agent picker"
+echo "    Copilot : pick Cody in the agent picker"
 fi
 echo "  Its model, tools and other options are commented out in its agent file: uncomment to change them."
 echo ""
 case "${MEMORY:-project}" in
   project)
-    echo "  Memory  : project files. KrakBot asks your name once and keeps it in .ai/memory/local/ (git-ignored)."
-    echo "            Team notes go in .ai/memory/ (commit them). Change it any time in .ai/krakbot.config"
+    echo "  Memory  : project files. Cody asks your name once and keeps it in .ai/memory/local/ (git-ignored)."
+    echo "            Team notes go in .ai/memory/ (commit them). Change it any time in .ai/cody.config"
     ;;
   none)
-    echo "  Memory  : none. KrakBot remembers nothing and will not ask your name. Change it in .ai/krakbot.config"
+    echo "  Memory  : none. Cody remembers nothing and will not ask your name. Change it in .ai/cody.config"
     ;;
   engram)
     echo "  Memory  : Engram. Connect it once per tool, then restart the tool:"
@@ -166,7 +166,7 @@ case "${MEMORY:-project}" in
     if [[ "$AGENT" == "copilot" || "$AGENT" == "all" ]]; then echo "              engram setup vscode-copilot"; fi
     ;;
 esac
-echo "  Style   : icons and ideas by default. Set style=plain in .ai/krakbot.config for a quieter KrakBot."
+echo "  Style   : icons and ideas by default. Set style=plain in .ai/cody.config for a quieter Cody."
 echo ""
 echo "  Optional: /skill <name> <domain>  →  create a project-specific skill"
 echo "  Optional: /fix <desc> <file>      →  minimal bug fix without spec/plan/tasks"

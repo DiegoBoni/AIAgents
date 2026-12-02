@@ -34,11 +34,11 @@ bash <(curl -fsSL https://raw.githubusercontent.com/DiegoBoni/AIAgents/main/inst
 # All agents, symlink mode (updates automatically when this repo changes)
 bash <(curl -fsSL https://raw.githubusercontent.com/DiegoBoni/AIAgents/main/install.sh) --agent all --mode link
 
-# Choose KrakBot's memory without being asked: project (default) | engram | none
+# Choose Cody's memory without being asked: project (default) | engram | none
 bash <(curl -fsSL https://raw.githubusercontent.com/DiegoBoni/AIAgents/main/install.sh) --memory engram
 ```
 
-From a terminal the installer asks which memory KrakBot should use (project files, Engram or none).
+From a terminal the installer asks which memory Cody should use (project files, Engram or none).
 
 After install, open the project in your agent and run `/scan` to get started.
 
@@ -168,36 +168,36 @@ no manual steps needed.
 
 ---
 
-## KrakBot 🐙 — the coding orchestrator
+## Cody 🧑‍💻 — the coding orchestrator
 
-Bootstrap installs KrakBot for every selected brand. It writes code using the workflow steps and domain
+Bootstrap installs Cody for every selected brand. It writes code using the workflow steps and domain
 skills, and delegates independent tasks to other agents, then checks their work.
 
 | Brand | Agent file | How to call it | Delegation |
 |---|---|---|---|
-| Claude | `.claude/agents/krakbot.md` | `claude --agent krakbot`, or `"agent": "krakbot"` in `.claude/settings.json` | Agent tool |
-| Codex | `.codex/agents/krakbot.toml` | "KrakBot, ..." | Codex subagents |
-| Gemini | `.gemini/agents/krakbot.md` | "KrakBot, ..." (without `@`) | From the main session only: Gemini subagents cannot call other agents |
-| Copilot | `.github/agents/krakbot.agent.md` | Agent picker | `agent` tool, where the surface allows it |
+| Claude | `.claude/agents/cody.md` | `claude --agent cody`, or `"agent": "cody"` in `.claude/settings.json` | Agent tool |
+| Codex | `.codex/agents/cody.toml` | "Cody, ..." | Codex subagents |
+| Gemini | `.gemini/agents/cody.md` | "Cody, ..." (without `@`) | From the main session only: Gemini subagents cannot call other agents |
+| Copilot | `.github/agents/cody.agent.md` | Agent picker | `agent` tool, where the surface allows it |
 
-KrakBot asks your name once and remembers it (memory: project files, Engram or none, chosen in the installer), and is
-creative and icon-rich by default (`style=plain` to quiet it). Both live in `.ai/krakbot.config`.
+Cody asks your name once and remembers it (memory: project files, Engram or none, chosen in the installer), and is
+creative and icon-rich by default (`style=plain` to quiet it). Both live in `.ai/cody.config`.
 
-Run KrakBot as the **main agent** of the session. If you ask Claude to "use krakbot", it runs as a subagent:
+Run Cody as the **main agent** of the session. If you ask Claude to "use cody", it runs as a subagent:
 you only see its final report, you cannot talk to it while it works, and it may not be able to delegate. Each
 agent file lists its other options (model, tools, and so on) commented out, ready to uncomment.
 
-KrakBot works with **SDD (spec-driven development)** using the same workflow steps:
+Cody works with **SDD (spec-driven development)** using the same workflow steps:
 
 - It reads `.ai/current` and the spec files to know the current stage, so it can resume.
 - It stops for your approval twice: after the spec, and after the plan plus tasks. You can waive both.
 - Every task lists the acceptance criteria it covers and keeps its status in `tasks.md`.
 - A red or amber review creates new tasks and is reviewed again. If the requirement changes, the spec changes first.
 
-Handoff between brands goes through `.ai/current` and `specs/`. KrakBot runs another vendor's CLI only
+Handoff between brands goes through `.ai/current` and `specs/`. Cody runs another vendor's CLI only
 if you ask for it.
 
-📖 Full guide (settings you can change, memory, Engram): [`.AIAgents/KRAKBOT.md`](.AIAgents/KRAKBOT.md)
+📖 Full guide (settings you can change, memory, Engram): [`.AIAgents/CODY.md`](.AIAgents/CODY.md)
 
 ---
 
@@ -311,7 +311,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/DiegoBoni/AIAgents/main/inst
 ```
 --agent AGENT   claude | codex | gemini | copilot | all  (default: all)
 --mode  MODE    copy | link                    (default: copy)
---memory MODE   project | engram | none        (KrakBot memory; default: asks, or project without a terminal)
+--memory MODE   project | engram | none        (Cody memory; default: asks, or project without a terminal)
 --target PATH   target project path            (install.sh only)
 --repo  PATH    target project path            (bootstrap-commands.sh only)
 ```
@@ -369,7 +369,7 @@ Switch to another spec: `/switch`
 .AIAgents/
 ├── COMMANDS.md
 ├── ROUTING.md
-├── KRAKBOT.md
+├── CODY.md
 ├── _shared/
 │   └── templates/
 │       ├── project-context-template.md

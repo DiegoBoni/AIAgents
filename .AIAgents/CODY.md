@@ -1,8 +1,8 @@
 <div align="center">
 
-# 🐙 KrakBot
+# 🧑‍💻 Cody
 
-**The octopus that codes.** One head that plans, many arms that execute.
+**The dev that codes.** A lead that plans, a crew that executes.
 
 [English](#english) · [Español](#español)
 
@@ -12,7 +12,7 @@
 
 # English
 
-KrakBot is a coding agent that ships with the AIAgents framework. It writes code using the framework's own
+Cody is a coding agent that ships with the AIAgents framework. It writes code using the framework's own
 skills, follows **spec-driven development (SDD)**, and delegates independent work to other agents. It exists for
 **Claude, Codex, Gemini and Copilot**: one source file per brand, installed together with the skills.
 
@@ -28,44 +28,44 @@ It is meant to be tuned: every setting your tool supports is already in its agen
   (`todo | in-progress | done | blocked`) lives in `tasks.md`.
 - **Reviews its own work.** A red or amber review creates new tasks and is reviewed again. If a requirement changes,
   the spec changes first.
-- **Delegates.** Independent tasks go to other agents, in parallel when it pays off, and KrakBot checks the result.
+- **Delegates.** Independent tasks go to other agents, in parallel when it pays off, and Cody checks the result.
 - **Knows you.** It asks your name once, remembers it, and keeps decisions and gotchas between sessions.
 - **Has style.** Icons, ideas and a sharp eye for trade-offs by default. Dial it down with `style=plain`.
 
 ```
  request ─▶ spec ─▶ ✋ you approve ─▶ plan + tasks ─▶ ✋ you approve ─▶ implement ─▶ review
-                                                                        ▲  (arms)        │
+                                                                        ▲  (crew)        │
                                                                         └── red / amber ◀─┘
                                                                             new tasks
 ```
 
 ## Install
 
-KrakBot is installed with everything else:
+Cody is installed with everything else:
 
 ```bash
 bash <(curl -fsSL https://raw.githubusercontent.com/DiegoBoni/AIAgents/main/install.sh)
 ```
 
-The installer is a small wizard: from a terminal it asks which memory KrakBot should use (project files, Engram or
+The installer is a small wizard: from a terminal it asks which memory Cody should use (project files, Engram or
 none). Pass `--memory project|engram|none` to skip the question, for example in scripts.
 
 | Brand | Installed at | How to call it | Delegation |
 |---|---|---|---|
-| Claude | `.claude/agents/krakbot.md` | `claude --agent krakbot`, or `"agent": "krakbot"` in `.claude/settings.json` | Agent tool |
-| Codex | `.codex/agents/krakbot.toml` | "KrakBot, ..." | Codex subagents |
-| Gemini | `.gemini/agents/krakbot.md` | "KrakBot, ..." (without `@`) | Main session only: Gemini subagents cannot call other agents |
-| Copilot | `.github/agents/krakbot.agent.md` | Agent picker | `agent` tool, where the surface allows it |
+| Claude | `.claude/agents/cody.md` | `claude --agent cody`, or `"agent": "cody"` in `.claude/settings.json` | Agent tool |
+| Codex | `.codex/agents/cody.toml` | "Cody, ..." | Codex subagents |
+| Gemini | `.gemini/agents/cody.md` | "Cody, ..." (without `@`) | Main session only: Gemini subagents cannot call other agents |
+| Copilot | `.github/agents/cody.agent.md` | Agent picker | `agent` tool, where the surface allows it |
 
 ### Run it as the main agent
 
-If you ask Claude to "use krakbot", it runs as a **subagent**: it works in its own context, you only see its final
+If you ask Claude to "use cody", it runs as a **subagent**: it works in its own context, you only see its final
 report, you cannot talk to it while it works, and it may not be able to delegate. As the **main agent** you chat with
 it, watch every step and answer its two approval stops. That is the intended way.
 
 ## Make it yours
 
-Two places to tune it: the settings of its agent file (below), and `.ai/krakbot.config` for memory and style (see
+Two places to tune it: the settings of its agent file (below), and `.ai/cody.config` for memory and style (see
 "Memory and your name" and "Style").
 
 The top of each agent file has an **Optional settings** block, commented out. Uncomment a line to change it. Only
@@ -90,7 +90,7 @@ The top of each agent file has an **Optional settings** block, commented out. Un
 
 Two things to keep in mind when you change `tools`:
 
-- **Claude:** keep `Agent` and `Skill`, or KrakBot cannot delegate or load skills. Leave `omitClaudeMd` at `false`.
+- **Claude:** keep `Agent` and `Skill`, or Cody cannot delegate or load skills. Leave `omitClaudeMd` at `false`.
 - **Copilot:** keep the `agent` alias for the same reason.
 
 To change **how it behaves** (not just its settings), edit the Markdown body of the agent file. If you do, apply the
@@ -98,17 +98,17 @@ same change to the other three files so the brands stay in sync.
 
 ## Memory and your name
 
-During install, the wizard asks which memory KrakBot should use. Skip the question with
-`--memory project|engram|none` (without a terminal it uses `project`). The choice is saved in `.ai/krakbot.config`
+During install, the wizard asks which memory Cody should use. Skip the question with
+`--memory project|engram|none` (without a terminal it uses `project`). The choice is saved in `.ai/cody.config`
 and you can change it there any time.
 
 | Choice | What it is | Where it lives |
 |---|---|---|
-| `project` (default) | Plain files that KrakBot reads and writes itself. Same on all four brands, nothing to install. | `.ai/memory/` for team knowledge (commit it) and `.ai/memory/local/` for personal notes (git-ignored) |
+| `project` (default) | Plain files that Cody reads and writes itself. Same on all four brands, nothing to install. | `.ai/memory/` for team knowledge (commit it) and `.ai/memory/local/` for personal notes (git-ignored) |
 | `engram` | The [Engram](https://github.com/Gentleman-Programming/engram) MCP memory server | `~/.engram/engram.db`, outside the repo |
 | `none` | No memory | – |
 
-**Your name.** At the start of a session KrakBot loads its memory. If it knows your name it greets you by it. If not,
+**Your name.** At the start of a session Cody loads its memory. If it knows your name it greets you by it. If not,
 it asks once (offering your `git config user.name` when it can read it), saves it, and never asks again. With `none`
 it does not ask, because there is nowhere to keep it. The name goes to `.ai/memory/local/developer.md`, or to Engram
 under the topic `developer/profile`.
@@ -130,37 +130,37 @@ brew install gentleman-programming/tap/engram      # other install methods: see 
 engram setup claude-code                           # or: codex | gemini-cli | vscode-copilot
 ```
 
-Restart the tool after `engram setup`. If the `mem_*` tools are not connected, KrakBot says so and works as `none`.
+Restart the tool after `engram setup`. If the `mem_*` tools are not connected, Cody says so and works as `none`.
 If you restrict `tools` in its agent file, allow the Engram tools there too. For other memory MCP servers use
 `mcpServers` (Claude, Gemini) or `mcp-servers` (Copilot on GitHub.com / CLI); on Codex, configure MCP in the parent session.
 
 ### Claude's own agent memory (optional extra)
 
 Claude also has a native memory for agents. It is separate from the three choices above and you can use it on top of them:
-uncomment `memory: project` in `krakbot.md`.
+uncomment `memory: project` in `cody.md`.
 
 | `memory:` | Stored in | Versioned? |
 |---|---|---|
-| `project` (recommended by the Claude docs) | `.claude/agent-memory/krakbot/` | Yes |
-| `local` | `.claude/agent-memory-local/krakbot/` | No |
-| `user` | `~/.claude/agent-memory/krakbot/` | No, shared across all your projects |
+| `project` (recommended by the Claude docs) | `.claude/agent-memory/cody/` | Yes |
+| `local` | `.claude/agent-memory-local/cody/` | No |
+| `user` | `~/.claude/agent-memory/cody/` | No, shared across all your projects |
 
 ## Style
 
-KrakBot is **creative by default**: it uses icons as signposts (🧠 plan, 🔍 investigating, 🛠️ building, 🧪 testing,
+Cody is **creative by default**: it uses icons as signposts (🧠 plan, 🔍 investigating, 🛠️ building, 🧪 testing,
 🚦 approval, ✅ done, ⚠️ risk, ❌ failed, 💡 idea), looks for the simplest design that works, names the trade-off, and
 offers better angles as "💡 Idea" without building beyond the spec. Icons stay in chat: never in code, commits or
-`specs/` files. For a quieter KrakBot set `style=plain` in `.ai/krakbot.config`: no icons, short and direct.
+`specs/` files. For a quieter Cody set `style=plain` in `.ai/cody.config`: no icons, short and direct.
 
 ```
-# .ai/krakbot.config
+# .ai/cody.config
 memory=project      # project | engram | none
 style=creative      # creative | plain
 ```
 
 ## Handing work across brands
 
-Everything goes through `.ai/current` and `specs/`. Start a spec with one brand, continue with KrakBot in another. It
+Everything goes through `.ai/current` and `specs/`. Start a spec with one brand, continue with Cody in another. It
 only launches another vendor's CLI if you ask it to.
 
 ## What has been tested
@@ -178,7 +178,7 @@ only launches another vendor's CLI if you ask it to.
 
 # Español
 
-KrakBot es un agente de programación que viene con el framework AIAgents. Escribe código usando las skills del propio
+Cody es un agente de programación que viene con el framework AIAgents. Escribe código usando las skills del propio
 framework, trabaja con **desarrollo guiado por specs (SDD)** y delega el trabajo independiente a otros agentes. Existe
 para **Claude, Codex, Gemini y Copilot**: un archivo fuente por marca, instalado junto con las skills.
 
@@ -195,37 +195,37 @@ comentadas.
   (`todo | in-progress | done | blocked`) queda en `tasks.md`.
 - **Revisa su propio trabajo.** Una revisión roja o amarilla crea tareas nuevas y se revisa de nuevo. Si cambia un
   requisito, primero cambia la spec.
-- **Delega.** Las tareas independientes van a otros agentes, en paralelo cuando conviene, y KrakBot verifica el resultado.
+- **Delega.** Las tareas independientes van a otros agentes, en paralelo cuando conviene, y Cody verifica el resultado.
 - **Te conoce.** Te pregunta el nombre una vez, lo recuerda, y guarda decisiones y trampas entre sesiones.
 - **Tiene estilo.** Íconos, ideas y ojo para los trade-offs por defecto. Bajalo con `style=plain`.
 
 ## Instalación
 
-KrakBot se instala junto con todo lo demás:
+Cody se instala junto con todo lo demás:
 
 ```bash
 bash <(curl -fsSL https://raw.githubusercontent.com/DiegoBoni/AIAgents/main/install.sh)
 ```
 
-El instalador es un wizard chico: desde una terminal pregunta qué memoria usar con KrakBot (archivos del proyecto, Engram
+El instalador es un wizard chico: desde una terminal pregunta qué memoria usar con Cody (archivos del proyecto, Engram
 o ninguna). Pasá `--memory project|engram|none` para saltear la pregunta, por ejemplo en scripts.
 
 | Marca | Se instala en | Cómo llamarlo | Delegación |
 |---|---|---|---|
-| Claude | `.claude/agents/krakbot.md` | `claude --agent krakbot`, o `"agent": "krakbot"` en `.claude/settings.json` | Tool Agent |
-| Codex | `.codex/agents/krakbot.toml` | "KrakBot, ..." | Subagentes de Codex |
-| Gemini | `.gemini/agents/krakbot.md` | "KrakBot, ..." (sin `@`) | Solo desde la sesión principal: un subagente de Gemini no puede llamar a otros agentes |
-| Copilot | `.github/agents/krakbot.agent.md` | Selector de agentes | Tool `agent`, donde la superficie lo permita |
+| Claude | `.claude/agents/cody.md` | `claude --agent cody`, o `"agent": "cody"` en `.claude/settings.json` | Tool Agent |
+| Codex | `.codex/agents/cody.toml` | "Cody, ..." | Subagentes de Codex |
+| Gemini | `.gemini/agents/cody.md` | "Cody, ..." (sin `@`) | Solo desde la sesión principal: un subagente de Gemini no puede llamar a otros agentes |
+| Copilot | `.github/agents/cody.agent.md` | Selector de agentes | Tool `agent`, donde la superficie lo permita |
 
 ### Usalo como agente principal
 
-Si le pedís a Claude "usá krakbot", corre como **subagente**: trabaja en su propio contexto, solo ves su informe final,
+Si le pedís a Claude "usá cody", corre como **subagente**: trabaja en su propio contexto, solo ves su informe final,
 no podés hablarle mientras trabaja y puede que no pueda delegar. Como **agente principal** conversás con él, ves cada
 paso y respondés sus dos pausas de aprobación. Esa es la forma pensada.
 
 ## Ajustalo a tu gusto
 
-Hay dos lugares para ajustarlo: las opciones de su archivo de agente (abajo) y `.ai/krakbot.config` para memoria y estilo
+Hay dos lugares para ajustarlo: las opciones de su archivo de agente (abajo) y `.ai/cody.config` para memoria y estilo
 (ver "Memoria y tu nombre" y "Estilo").
 
 Arriba de cada archivo de agente hay un bloque **Optional settings**, comentado. Descomentá una línea para cambiarla.
@@ -251,7 +251,7 @@ completa con los valores permitidos.
 
 Dos cosas a tener en cuenta si cambiás `tools`:
 
-- **Claude:** dejá `Agent` y `Skill`, o KrakBot no puede delegar ni cargar skills. Dejá `omitClaudeMd` en `false`.
+- **Claude:** dejá `Agent` y `Skill`, o Cody no puede delegar ni cargar skills. Dejá `omitClaudeMd` en `false`.
 - **Copilot:** dejá el alias `agent` por el mismo motivo.
 
 Para cambiar **cómo se comporta** (no solo sus ajustes), editá el cuerpo en Markdown del archivo de agente. Si lo hacés,
@@ -259,17 +259,17 @@ aplicá el mismo cambio en los otros tres archivos para que las marcas sigan ali
 
 ## Memoria y tu nombre
 
-Durante la instalación, el wizard pregunta qué memoria usar con KrakBot. Podés saltear la pregunta con
-`--memory project|engram|none` (sin terminal usa `project`). La elección queda en `.ai/krakbot.config` y la podés cambiar
+Durante la instalación, el wizard pregunta qué memoria usar con Cody. Podés saltear la pregunta con
+`--memory project|engram|none` (sin terminal usa `project`). La elección queda en `.ai/cody.config` y la podés cambiar
 ahí cuando quieras.
 
 | Opción | Qué es | Dónde vive |
 |---|---|---|
-| `project` (por defecto) | Archivos simples que KrakBot lee y escribe solo. Igual en las cuatro marcas, sin instalar nada. | `.ai/memory/` para el conocimiento del equipo (commitealo) y `.ai/memory/local/` para notas personales (ignorado por git) |
+| `project` (por defecto) | Archivos simples que Cody lee y escribe solo. Igual en las cuatro marcas, sin instalar nada. | `.ai/memory/` para el conocimiento del equipo (commitealo) y `.ai/memory/local/` para notas personales (ignorado por git) |
 | `engram` | El servidor MCP de memoria [Engram](https://github.com/Gentleman-Programming/engram) | `~/.engram/engram.db`, fuera del repo |
 | `none` | Sin memoria | – |
 
-**Tu nombre.** Al empezar una sesión KrakBot carga su memoria. Si sabe tu nombre, te saluda por él. Si no, lo pregunta una
+**Tu nombre.** Al empezar una sesión Cody carga su memoria. Si sabe tu nombre, te saluda por él. Si no, lo pregunta una
 sola vez (te ofrece el de `git config user.name` cuando lo puede leer), lo guarda y no vuelve a preguntar. Con `none` no
 pregunta, porque no tiene dónde guardarlo. El nombre va a `.ai/memory/local/developer.md`, o a Engram bajo el tema
 `developer/profile`.
@@ -291,7 +291,7 @@ brew install gentleman-programming/tap/engram      # otros métodos de instalaci
 engram setup claude-code                           # o: codex | gemini-cli | vscode-copilot
 ```
 
-Reiniciá la herramienta después de `engram setup`. Si las tools `mem_*` no están conectadas, KrakBot lo avisa y trabaja
+Reiniciá la herramienta después de `engram setup`. Si las tools `mem_*` no están conectadas, Cody lo avisa y trabaja
 como `none`. Si restringís `tools` en su archivo de agente, permití ahí también las de Engram. Para otros servidores MCP de
 memoria usá `mcpServers` (Claude, Gemini) o `mcp-servers` (Copilot en GitHub.com / CLI); en Codex, configurá MCP en la
 sesión padre.
@@ -299,31 +299,31 @@ sesión padre.
 ### Memoria propia de los agentes de Claude (extra opcional)
 
 Claude también tiene una memoria nativa para agentes. Es aparte de las tres opciones y la podés usar encima de ellas:
-descomentá `memory: project` en `krakbot.md`.
+descomentá `memory: project` en `cody.md`.
 
 | `memory:` | Se guarda en | ¿Versionado? |
 |---|---|---|
-| `project` (el que recomienda la doc de Claude) | `.claude/agent-memory/krakbot/` | Sí |
-| `local` | `.claude/agent-memory-local/krakbot/` | No |
-| `user` | `~/.claude/agent-memory/krakbot/` | No, compartida entre todos tus proyectos |
+| `project` (el que recomienda la doc de Claude) | `.claude/agent-memory/cody/` | Sí |
+| `local` | `.claude/agent-memory-local/cody/` | No |
+| `user` | `~/.claude/agent-memory/cody/` | No, compartida entre todos tus proyectos |
 
 ## Estilo
 
-KrakBot es **creativo por defecto**: usa íconos como señales (🧠 plan, 🔍 investigando, 🛠️ construyendo, 🧪 probando,
+Cody es **creativo por defecto**: usa íconos como señales (🧠 plan, 🔍 investigando, 🛠️ construyendo, 🧪 probando,
 🚦 aprobación, ✅ listo, ⚠️ riesgo, ❌ falló, 💡 idea), busca el diseño más simple que funcione, nombra el trade-off y
 ofrece mejores ángulos como "💡 Idea" sin construir más allá de la spec. Los íconos quedan en el chat: nunca en el código,
-los commits ni los archivos de `specs/`. Para un KrakBot más callado poné `style=plain` en `.ai/krakbot.config`: sin
+los commits ni los archivos de `specs/`. Para un Cody más callado poné `style=plain` en `.ai/cody.config`: sin
 íconos, corto y directo.
 
 ```
-# .ai/krakbot.config
+# .ai/cody.config
 memory=project      # project | engram | none
 style=creative      # creative | plain
 ```
 
 ## Traspaso entre marcas
 
-Todo pasa por `.ai/current` y `specs/`. Arrancá una spec con una marca y seguí con KrakBot en otra. Solo lanza el CLI de
+Todo pasa por `.ai/current` y `specs/`. Arrancá una spec con una marca y seguí con Cody en otra. Solo lanza el CLI de
 otro proveedor si se lo pedís.
 
 ## Qué se probó

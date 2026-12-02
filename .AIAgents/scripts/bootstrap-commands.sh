@@ -11,7 +11,7 @@ Options:
   --repo PATH     Target repository path. Default: current directory.
   --agent AGENT   codex | gemini | claude | copilot | all. Default: all.
   --mode MODE     copy | link. Default: copy.
-  --memory MODE   KrakBot memory: project | engram | none. Default: project (kept as is when the
+  --memory MODE   Cody memory: project | engram | none. Default: project (kept as is when the
                   config already exists and this option is not given).
   -h, --help      Show help.
 
@@ -193,10 +193,10 @@ DOC
   fi
 }
 
-# KrakBot settings live in .ai/krakbot.config (memory=..., style=...). Existing values are kept unless
+# Cody settings live in .ai/cody.config (memory=..., style=...). Existing values are kept unless
 # --memory is given. With memory=project, the memory folder is scaffolded; its local/ part is git-ignored.
-ensure_krakbot_config() {
-  local config="$REPO_PATH/.ai/krakbot.config"
+ensure_cody_config() {
+  local config="$REPO_PATH/.ai/cody.config"
   local current_memory="" current_style=""
 
   mkdir -p "$REPO_PATH/.ai"
@@ -210,7 +210,7 @@ ensure_krakbot_config() {
 
   if [[ ! -f "$config" || -n "$MEMORY" ]]; then
     cat > "$config" <<CONF
-# KrakBot settings. Edit and save: it is read at the start of every session.
+# Cody settings. Edit and save: it is read at the start of every session.
 # memory: project (files in .ai/memory/) | engram (Engram MCP server) | none
 memory=$memory
 # style: creative (icons, ideas) | plain (no icons, short)
@@ -225,7 +225,7 @@ CONF
       cat > "$REPO_PATH/.ai/memory/MEMORY.md" <<'DOC'
 # Project memory
 
-One line per memory: `- [Title](file.md) — hook`. KrakBot reads this index at the start of each session.
+One line per memory: `- [Title](file.md) — hook`. Cody reads this index at the start of each session.
 Personal notes live in `local/` (git-ignored).
 DOC
       echo "Created: $REPO_PATH/.ai/memory/MEMORY.md"
@@ -325,9 +325,9 @@ Load command files from .codex/commands/*.md
 Domain skills available (load only the skill for your current task):
 $(skill_lines ".codex/skills")
 
-KrakBot agent (.codex/agents/krakbot.toml):
+Cody agent (.codex/agents/cody.toml):
 - Orchestrator that codes and delegates to subagents using these skills.
-- When the user addresses KrakBot, read that file and follow its developer_instructions in this session.
+- When the user addresses Cody, read that file and follow its developer_instructions in this session.
   Doing so authorizes spawning subagents under the criteria in that file.
 
 Startup behavior (required):
@@ -381,10 +381,10 @@ Load command files from .gemini/commands/*.md
 Domain skills available (load only the skill for your current task):
 $(skill_lines ".gemini/skills")
 
-KrakBot agent (.gemini/agents/krakbot.md):
+Cody agent (.gemini/agents/cody.md):
 - Orchestrator that codes and delegates using these skills.
-- When the user addresses KrakBot without "@", read that file and take that role in this main session,
-  so it can delegate to subagents. "@krakbot" runs it as a subagent, which cannot delegate.
+- When the user addresses Cody without "@", read that file and take that role in this main session,
+  so it can delegate to subagents. "@cody" runs it as a subagent, which cannot delegate.
 
 Startup behavior (required):
 1. Run \`/scan\` first to create/update \`.ai/project-context.md\`.
@@ -455,9 +455,9 @@ Workflow skills — invoke by name to execute a pipeline step:
 Domain skills — load only the skill matching your current task:
 $(skill_lines ".claude/skills")
 
-KrakBot agent (.claude/agents/krakbot.md):
+Cody agent (.claude/agents/cody.md):
 - Orchestrator that codes and delegates to subagents using these skills.
-- Run the whole session as KrakBot with \`claude --agent krakbot\`, or ask for it by name ("use krakbot to ...").
+- Run the whole session as Cody with \`claude --agent cody\`, or ask for it by name ("use cody to ...").
 
 Startup behavior (required):
 1. Invoke the \`scan\` skill first to create/update \`.ai/project-context.md\`.
@@ -514,9 +514,9 @@ when your prompt is relevant to a domain. No manual loading needed.
 - \`.github/skills/testing/SKILL.md\`
 - \`.github/skills/devops/SKILL.md\`
 
-## KrakBot agent
+## Cody agent
 
-\`.github/agents/krakbot.agent.md\` defines KrakBot, an orchestrator that codes and delegates to subagents
+\`.github/agents/cody.agent.md\` defines Cody, an orchestrator that codes and delegates to subagents
 using these skills. Select it in the Copilot agent picker.
 
 ## Workflow commands (prompt templates)
@@ -575,7 +575,7 @@ if [[ "$AGENT" == "copilot" || "$AGENT" == "all" ]]; then
 fi
 
 ensure_project_context
-ensure_krakbot_config
+ensure_cody_config
 
 echo "Done. Installed in $REPO_PATH:"
-echo "  .claude/   .codex/   .gemini/   .copilot/commands/   .github/skills/   .github/agents/   .github/copilot-instructions.md   .ai/project-context.md   .ai/krakbot.config"
+echo "  .claude/   .codex/   .gemini/   .copilot/commands/   .github/skills/   .github/agents/   .github/copilot-instructions.md   .ai/project-context.md   .ai/cody.config"
