@@ -18,6 +18,7 @@ Workflow skills — invoke by name to execute a pipeline step:
 - switch       → change active spec without re-running spec
 - mkskill      → create or update a project-specific skill
 - harness      → configure Claude Code hooks and permissions
+- cody-config  → set up Cody and tune his crew: model, limits, tools, default agent
 
 Domain skills — load only the skill matching your current task:
 - .claude/skills/backend/SKILL.md
