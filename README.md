@@ -197,8 +197,8 @@ Cody works with **SDD (spec-driven development)** using the same workflow steps:
 Handoff between brands goes through `.ai/current` and `specs/`. Cody runs another vendor's CLI only
 if you ask for it.
 
-Cody comes with a **crew** of seven specialists, installed with it on every brand: 🔭 Scout (explores the code), 📝 Scribe (writes
-specs), 🧪 Tess (tests), 🐛 Bugsy (debugs), 🔎 Argus (independent review), 🔒 Aegis (security) and 🚀 Shippy (changelog, docs, PR text).
+Cody comes with a **crew** of seven specialists, installed with it on every brand: 🔭 Artemis (explores the code), 📝 Clio (writes
+specs), 🧪 Heracles (tests), 🐛 Ariadne (debugs), 🔎 Argus (independent review), 🔒 Aegis (security) and 🚀 Hermes (changelog, docs, PR text).
 Each one only gets the tools its role needs. They are generated from one source each by `.AIAgents/scripts/build-agents.py`.
 
 📖 Full guide (the crew, settings you can change, memory, Engram): [`.AIAgents/CODY.md`](.AIAgents/CODY.md)
@@ -375,7 +375,7 @@ Switch to another spec: `/switch`
 ├── ROUTING.md
 ├── CODY.md
 ├── _shared/
-│   ├── agents/src/        # one source per crew agent (scout, argus, tess, ...)
+│   ├── agents/src/        # one source per crew agent (artemis, argus, heracles, ...)
 │   └── templates/
 │       ├── project-context-template.md
 │       ├── command-template.md

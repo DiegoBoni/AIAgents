@@ -3,6 +3,7 @@ id: aegis
 display: Aegis
 icon: 🔒
 order: 6
+role: security
 use: Security review of a change or an area
 edits: nothing
 can: read, search, shell

@@ -3,6 +3,7 @@ id: argus
 display: Argus
 icon: 🔎
 order: 2
+role: reviewer
 use: Independent review of a change against the spec, with a verdict
 edits: review.md only
 can: read, search, shell, edit, skill
