@@ -30,6 +30,7 @@ It is meant to be tuned: every setting your tool supports is already in its agen
   the spec changes first.
 - **Delegates.** Independent tasks go to other agents, in parallel when it pays off, and Cody checks the result.
 - **Knows you.** It asks your name once, remembers it, and keeps decisions and gotchas between sessions.
+- **Has a crew.** Seven specialists (explorer, spec writer, tester, debugger, reviewer, security, release) it calls on.
 - **Has style.** Icons, ideas and a sharp eye for trade-offs by default. Dial it down with `style=plain`.
 
 ```
@@ -62,6 +63,59 @@ none). Pass `--memory project|engram|none` to skip the question, for example in 
 If you ask Claude to "use cody", it runs as a **subagent**: it works in its own context, you only see its final
 report, you cannot talk to it while it works, and it may not be able to delegate. As the **main agent** you chat with
 it, watch every step and answer its two approval stops. That is the intended way.
+
+## The crew
+
+Cody is the lead. It comes with **seven specialists**, installed together on all four brands.
+
+**You only talk to Cody.** The crew answers to Cody, never to you. Cody decides who handles each task, reads their
+reports, checks them, and tells you the result in its own voice, saying who did what. Their questions reach you through
+Cody, gathered into one question with a recommendation. Cody sends work to the matching crew member by default, even for
+small tasks, and does it itself only when it is trivial or no crew member fits.
+
+You can still call a crew member directly if you really want to, and how hidden they are depends on the tool:
+
+| Brand | Calling a crew member directly |
+|---|---|
+| Claude | Possible (`claude --agent argus`, or an @-mention). The frontmatter has no option to hide a subagent, so each description says "Cody calls it, you do not need to". |
+| Codex | Only if you ask for it by name: Codex does not spawn agents on its own. |
+| Gemini | Possible (`@name`). The docs list no way to hide a subagent, so Cody's instructions are what route the work. |
+| Copilot | Hidden from the picker (`user-invocable: false`). Not tested. |
+
+| Agent | Role | Edits | Why separate |
+|---|---|---|---|
+| 🔭 **Artemis** | Finds where things are and what a change would touch | nothing | Reading many files floods Cody's context. On Claude it runs on the fast, cheap model. |
+| 📝 **Clio** | Turns a request into a spec with numbered criteria | `specs/` and `.ai/current` | Returns open questions instead of guessing. |
+| 🧪 **Heracles** | Writes and runs tests that map to each criterion | test files only | Reports production bugs with a failing test, never "fixes" them. |
+| 🐛 **Ariadne** | Reproduces a bug and finds the root cause | nothing (runs commands) | Proves the cause before anyone changes code. |
+| 🔎 **Argus** | Reviews the change against the spec | `review.md` only | Did not write the code, so it judges it as a stranger. |
+| 🔒 **Aegis** | Looks for security problems | nothing | Never prints a secret and never touches hosts you do not own. |
+| 📣 **Keryx** | Changelog, docs, decision records, PR text | docs only | Never commits, pushes or publishes. |
+
+```
+ Clio (spec) ─▶ ✋ you approve ─▶ Artemis (research) ─▶ plan + tasks ─▶ ✋ you approve
+   ─▶ Cody and helpers implement ─▶ Heracles (tests) ─▶ Argus (review) ─▶ Keryx (docs, PR)
+                                                          │
+                                       red / amber: new tasks, then Argus again
+ Ariadne when something fails · Aegis before merging risky changes
+```
+
+**How the limits are enforced.** Each agent file lists only the tools its role needs. On Claude, Gemini and Copilot that
+is a real limit: Artemis has no way to edit a file. Two things to know. Ariadne, Aegis, Heracles, Argus and Keryx can run shell
+commands, so "does not change code" also depends on their instructions. And Codex agent files cannot restrict tools at
+all, so there the limits are rules the agent follows, not walls.
+
+**Editing the crew.** Each agent has one source in `.AIAgents/_shared/agents/src/`. A script writes the files for every
+brand (tool names, paths and format differ):
+
+```bash
+python3 .AIAgents/scripts/build-agents.py          # regenerate all brands
+python3 .AIAgents/scripts/build-agents.py --check  # exit 1 if a generated file is out of date
+```
+
+The installer does not need Python: the generated files are committed. Do not edit them by hand. To add your own crew
+member, copy a source file, change its header (`id`, `display`, `icon`, `can`, `description`) and its text, and run the
+script. Cody itself is written by hand; only its "Your crew" block is generated.
 
 ## Make it yours
 
@@ -172,6 +226,9 @@ only launches another vendor's CLI if you ask it to.
 | Gemini, Copilot | Not run (CLIs not available when it was built). Formats follow each vendor's docs |
 | Name, memory and style | Claude: asks the name, saves it, greets you in a new session; `none`, `plain` and Engram-not-connected behave as described. Codex: asks the name. |
 | Engram connected, Gemini and Copilot memory | Not run |
+| The crew, on Claude | Each of the seven ran as the main agent on a small project with a seeded bug (3 criteria, 1 met). Artemis cited `file:line` and left code untouched. Heracles wrote tests mapped to AC1-AC3 (14 in the last run, 8 of them failing on the seeded bugs) and reported those failures as production bugs without touching the code. Argus gave red and wrote only `review.md`. Ariadne reproduced the failure and proposed the fix without applying it. Aegis found the SQL injection and showed the fake key truncated. Clio wrote a 10-criterion spec and returned its open questions. Keryx would not claim validation that did not exist: its changelog lists AC2 and AC3 under "Known gaps", its PR draft marks them not implemented, and it made no commit. Cody delegated the review to Argus (`subagent_type: argus`), and delegated a new request to Clio, checked the spec it returned and asked me Clio's open questions itself, as one table with defaults. |
+| The crew, on Codex | Argus gave red, wrote only `review.md` and left the code untouched. The other six were not run on Codex. |
+| Parallel crew work, Heracles then Argus after a fix, Gemini and Copilot crew | Not run |
 | Amber/red review loop, parallel multi-agent implementation | Not run |
 
 ---
@@ -197,6 +254,7 @@ comentadas.
   requisito, primero cambia la spec.
 - **Delega.** Las tareas independientes van a otros agentes, en paralelo cuando conviene, y Cody verifica el resultado.
 - **Te conoce.** Te pregunta el nombre una vez, lo recuerda, y guarda decisiones y trampas entre sesiones.
+- **Tiene un equipo.** Siete especialistas (explorador, redactor de specs, tester, depurador, revisor, seguridad, release) a los que llama.
 - **Tiene estilo.** Íconos, ideas y ojo para los trade-offs por defecto. Bajalo con `style=plain`.
 
 ## Instalación
@@ -222,6 +280,59 @@ o ninguna). Pasá `--memory project|engram|none` para saltear la pregunta, por e
 Si le pedís a Claude "usá cody", corre como **subagente**: trabaja en su propio contexto, solo ves su informe final,
 no podés hablarle mientras trabaja y puede que no pueda delegar. Como **agente principal** conversás con él, ves cada
 paso y respondés sus dos pausas de aprobación. Esa es la forma pensada.
+
+## El equipo
+
+Cody es el líder. Viene con **siete especialistas**, instalados juntos en las cuatro marcas.
+
+**Solo hablás con Cody.** El equipo le responde a Cody, nunca a vos. Cody decide quién se encarga de cada tarea, lee sus
+informes, los verifica y te cuenta el resultado con su propia voz, diciendo quién hizo qué. Las preguntas del equipo te
+llegan a través de Cody, juntas en una sola pregunta y con una recomendación. Cody manda el trabajo al miembro que
+corresponde por defecto, incluso las tareas chicas, y lo hace él solo únicamente cuando es trivial o ninguno encaja.
+
+Igual podés llamar a un miembro directamente si de verdad querés, y qué tan ocultos quedan depende de la herramienta:
+
+| Marca | Llamar a un miembro directamente |
+|---|---|
+| Claude | Se puede (`claude --agent argus`, o una @-mención). El frontmatter no tiene una opción para ocultar un subagente, así que cada descripción dice "Cody lo llama, no hace falta que lo llames". |
+| Codex | Solo si lo pedís por nombre: Codex no lanza agentes por su cuenta. |
+| Gemini | Se puede (`@nombre`). La doc no lista forma de ocultar un subagente, así que lo que enruta el trabajo son las instrucciones de Cody. |
+| Copilot | Oculto del selector (`user-invocable: false`). No probado. |
+
+| Agente | Rol | Edita | Por qué separado |
+|---|---|---|---|
+| 🔭 **Artemis** | Encuentra dónde está cada cosa y qué toca un cambio | nada | Leer muchos archivos inunda el contexto de Cody. En Claude corre con el modelo rápido y barato. |
+| 📝 **Clio** | Convierte un pedido en una spec con criterios numerados | `specs/` y `.ai/current` | Devuelve las preguntas abiertas en vez de adivinar. |
+| 🧪 **Heracles** | Escribe y corre tests que mapean cada criterio | solo archivos de test | Reporta los bugs de producción con un test que falla, no los "arregla". |
+| 🐛 **Ariadne** | Reproduce un bug y encuentra la causa raíz | nada (corre comandos) | Prueba la causa antes de que alguien toque código. |
+| 🔎 **Argus** | Revisa el cambio contra la spec | solo `review.md` | No escribió el código, así que lo juzga como un extraño. |
+| 🔒 **Aegis** | Busca problemas de seguridad | nada | Nunca imprime un secreto ni toca hosts que no son tuyos. |
+| 📣 **Keryx** | Changelog, docs, registros de decisión, texto del PR | solo docs | Nunca hace commit, push ni publica. |
+
+```
+ Clio (spec) ─▶ ✋ aprobás ─▶ Artemis (investigación) ─▶ plan + tareas ─▶ ✋ aprobás
+   ─▶ Cody y ayudantes implementan ─▶ Heracles (tests) ─▶ Argus (revisión) ─▶ Keryx (docs, PR)
+                                                            │
+                                         rojo / amarillo: tareas nuevas, y Argus de nuevo
+ Ariadne cuando algo falla · Aegis antes de mergear cambios riesgosos
+```
+
+**Cómo se hacen cumplir los límites.** Cada archivo de agente lista solo las tools que su rol necesita. En Claude, Gemini y
+Copilot eso es un límite real: Artemis no tiene forma de editar un archivo. Dos cosas a saber. Ariadne, Aegis, Heracles, Argus y
+Keryx pueden correr comandos de shell, así que "no cambia código" también depende de sus instrucciones. Y los archivos de
+agente de Codex no pueden restringir tools, así que ahí los límites son reglas que el agente sigue, no paredes.
+
+**Editar el equipo.** Cada agente tiene una fuente en `.AIAgents/_shared/agents/src/`. Un script escribe los archivos de
+cada marca (cambian los nombres de tools, las rutas y el formato):
+
+```bash
+python3 .AIAgents/scripts/build-agents.py          # regenera todas las marcas
+python3 .AIAgents/scripts/build-agents.py --check  # sale con 1 si un archivo generado quedó desactualizado
+```
+
+El instalador no necesita Python: los archivos generados están commiteados. No los edites a mano. Para sumar un miembro
+propio, copiá un archivo fuente, cambiá su encabezado (`id`, `display`, `icon`, `can`, `description`) y su texto, y corré el
+script. Cody se escribe a mano; solo su bloque "Your crew" se genera.
 
 ## Ajustalo a tu gusto
 
@@ -335,4 +446,7 @@ otro proveedor si se lo pedís.
 | Gemini, Copilot | No se corrieron (no había esos CLIs al construirlo). Los formatos siguen la doc de cada proveedor |
 | Nombre, memoria y estilo | Claude: pregunta el nombre, lo guarda y te saluda en una sesión nueva; `none`, `plain` y Engram sin conectar se comportan como se describe. Codex: pregunta el nombre. |
 | Engram conectado, memoria en Gemini y Copilot | No se corrieron |
+| El equipo, en Claude | Los siete corrieron como agente principal en un proyecto chico con un bug sembrado (3 criterios, 1 cumplido). Artemis citó `archivo:línea` y no tocó el código. Heracles escribió tests mapeados a AC1-AC3 (14 en la última corrida, 8 fallando por los bugs sembrados) y reportó esas fallas como bugs de producción sin tocar el código. Argus dio rojo y escribió solo `review.md`. Ariadne reprodujo la falla y propuso el arreglo sin aplicarlo. Aegis encontró la inyección SQL y mostró la clave falsa truncada. Clio escribió una spec de 10 criterios y devolvió sus preguntas abiertas. Keryx no quiso afirmar una validación inexistente: su changelog lista AC2 y AC3 en "Known gaps", su borrador de PR los marca como no implementados, y no hizo commit. Cody delegó la revisión en Argus (`subagent_type: argus`), y delegó un pedido nuevo en Clio, revisó la spec que devolvió y me hizo él las preguntas abiertas de Clio, en una sola tabla con defaults. |
+| El equipo, en Codex | Argus dio rojo, escribió solo `review.md` y dejó el código intacto. Los otros seis no se corrieron en Codex. |
+| Trabajo paralelo del equipo, Heracles y luego Argus tras un arreglo, equipo en Gemini y Copilot | No se corrieron |
 | Ciclo de revisión amarilla/roja, implementación paralela multi-agente | No se corrieron |
