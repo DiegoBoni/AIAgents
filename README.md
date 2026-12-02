@@ -9,8 +9,21 @@
 
 A reusable AI agent framework designed to be bootstrapped into any software project.
 Provides a structured spec-driven pipeline with multi-agent support, harness engineering,
-and domain-scoped skills for Claude, Codex, and Gemini — keeping token usage minimal by
+and domain-scoped skills for Claude, Codex, Gemini and Copilot — keeping token usage minimal by
 loading only the context relevant to each task.
+
+It also brings a dev team: **Cody** and the crew of seven specialists that work with him, installed in your repo.
+
+```
+ ▄████▄    ▄████ █   ▄████▄▀   ▄████▄    ▄████▄   ▄▀█▀█▀█▄   ▄████▄    ▄████▄
+▀█▄██▄█▀   █▄██▄▀█   █▄██▄█    █▄██▄█    █▄██▄█   █▀█▀█▀██   █▄██▄█    █▄██▄█
+ ▄████▄    ▄████▄▀   ▄████▄   █▄████▄█   ▄████▄    ▀████▀   ████████   ▄████▄▀▄
+████████   ▀█▀▀█▀   █▀█▀▀█▀   █ ▀██▀ █  ▄▀█▀▀█▀▄   ▀█▀▀█▀    ▀████▀    ▀█▀▀█▀ ▀
+Cody      Artemis   Clio      Heracles  Ariadne   Argus     Aegis     Keryx
+lead      explore   specs     tests     debug     review    secure    release
+```
+
+[Meet the team](#meet-the-team)
 
 ---
 
@@ -168,38 +181,104 @@ no manual steps needed.
 
 ---
 
-## Cody 🧑‍💻 — the coding orchestrator
+## Meet the team
 
-Bootstrap installs Cody for every selected brand. It writes code using the workflow steps and domain
-skills, and delegates independent tasks to other agents, then checks their work.
+You do not get one agent. You get a small dev team that lives in your repo. **Cody** is the lead and the only one you
+talk to: Cody plans, writes code, hands each job to the right specialist and checks what comes back.
 
-| Brand | Agent file | How to call it | Delegation |
+```
+                                     YOU
+                                      |  you only talk to Cody
+                                      v
+                               +-------------+
+                               |     CODY    | plans, decides, writes code
+                               |    (lead)   | checks all that comes back
+                               +------+------+
+                                      |
+     +----------+----------+----------+----------+----------+----------+
+     |          |          |          |          |          |          |
+     v          v          v          v          v          v          v
+  ARTEMIS     CLIO     HERACLES    ARIADNE     ARGUS      AEGIS      KERYX
+ explores    writes     writes     traces     reviews    guards    docs and
+ the code     specs      tests      bugs      changes   security    PR text
+```
+
+| | Teammate | What they do | May edit |
+|---|---|---|---|
+| 🧑‍💻 | **Cody** | Lead. Plans, decides, writes code and talks to you | the code |
+| 🔭 | **Artemis** | Explores the code: where things are, what a change would touch | nothing |
+| 📝 | **Clio** | Turns a request into a spec with numbered acceptance criteria | `specs/`, `.ai/current` |
+| 🧪 | **Heracles** | Writes and runs tests, at least one per criterion | test files |
+| 🐛 | **Ariadne** | Reproduces a bug and finds its root cause, without fixing it | nothing |
+| 🔎 | **Argus** | Reviews a change against the spec: green, amber or red | `review.md` |
+| 🔒 | **Aegis** | Looks for security problems | nothing |
+| 📣 | **Keryx** | Changelog, docs, decision records and PR text | docs |
+
+### How a feature moves through the team
+
+```
+SPEC -> OK? -> RESEARCH -> PLAN -> OK? -> BUILD -> TEST     -> REVIEW -> SHIP
+Clio    you    Artemis     Cody    you    Cody     Heracles    Argus     Keryx
+
+REVIEW red or amber -> new tasks -> BUILD -> TEST -> REVIEW again
+Ariadne joins when something fails. Aegis joins when a change touches auth,
+input, data or infrastructure.
+```
+
+### A day with the team
+
+An illustration of the flow, not a real transcript:
+
+```
+YOU       I want free shipping above a minimum amount.
+CODY      Clio, write the spec.
+CLIO      Spec written. Three open questions, each with my recommendation.
+CODY      (to you) Before we plan: a coupon code or automatic? Default: code.
+YOU       Use the defaults.
+CODY      Artemis, where does shipping live? Heracles, tests for AC1 to AC7.
+ARTEMIS   Nothing yet: no cart, no shipping model in this repo.
+HERACLES  Tests written, at least one per criterion.
+CODY      (builds the feature)
+ARGUS     Verdict: amber. AC5 is implemented but has no test.
+CODY      Heracles, cover AC5. Argus, once more.
+ARGUS     Verdict: green.
+KERYX     Changelog entry and PR text are ready.
+CODY      (to you) Done. What changed, who did what, and what I did not verify.
+```
+
+### House rules
+
+- **You only talk to Cody.** The crew answers to Cody, who reports to you in one voice and says who did what.
+- **Everyone gets only the tools of their job.** Artemis cannot edit a file, Argus writes only `review.md`, Heracles
+  edits only tests. Claude, Gemini and Copilot enforce it; on Codex these are rules the agent follows.
+- **Nobody grades their own homework.** The reviewer never writes the code it judges.
+- **Specs first.** Cody stops for your approval twice, after the spec and after the plan and tasks. You can waive both.
+- **Nobody commits, pushes or publishes unless you ask.**
+- **A report is a claim, not proof.** Cody reads the diff and runs the validation before calling a task done.
+
+### Calling Cody
+
+Bootstrap installs the whole team for every selected brand.
+
+| Brand | Agent file | How to call Cody | Delegation |
 |---|---|---|---|
 | Claude | `.claude/agents/cody.md` | `claude --agent cody`, or `"agent": "cody"` in `.claude/settings.json` | Agent tool |
 | Codex | `.codex/agents/cody.toml` | "Cody, ..." | Codex subagents |
 | Gemini | `.gemini/agents/cody.md` | "Cody, ..." (without `@`) | From the main session only: Gemini subagents cannot call other agents |
 | Copilot | `.github/agents/cody.agent.md` | Agent picker | `agent` tool, where the surface allows it |
 
+Run Cody as the **main agent** of the session. If you ask Claude to "use cody", it runs as a subagent: you only see
+its final report, you cannot talk to it while it works, and it may not be able to delegate.
+
 Cody asks your name once and remembers it (memory: project files, Engram or none, chosen in the installer), and is
-creative and icon-rich by default (`style=plain` to quiet it). Both live in `.ai/cody.config`.
+creative and icon-rich by default (`style=plain` to quiet it). Both live in `.ai/cody.config`. Each agent file lists its
+other options (model, tools, and so on) commented out, ready to uncomment. The crew files are generated from one source
+each by `.AIAgents/scripts/build-agents.py`.
 
-Run Cody as the **main agent** of the session. If you ask Claude to "use cody", it runs as a subagent:
-you only see its final report, you cannot talk to it while it works, and it may not be able to delegate. Each
-agent file lists its other options (model, tools, and so on) commented out, ready to uncomment.
-
-Cody works with **SDD (spec-driven development)** using the same workflow steps:
-
-- It reads `.ai/current` and the spec files to know the current stage, so it can resume.
-- It stops for your approval twice: after the spec, and after the plan plus tasks. You can waive both.
-- Every task lists the acceptance criteria it covers and keeps its status in `tasks.md`.
-- A red or amber review creates new tasks and is reviewed again. If the requirement changes, the spec changes first.
-
-Handoff between brands goes through `.ai/current` and `specs/`. Cody runs another vendor's CLI only
-if you ask for it.
-
-Cody comes with a **crew** of seven specialists, installed with it on every brand: 🔭 Artemis (explores the code), 📝 Clio (writes
-specs), 🧪 Heracles (tests), 🐛 Ariadne (debugs), 🔎 Argus (independent review), 🔒 Aegis (security) and 📣 Keryx (changelog, docs, PR text).
-Each one only gets the tools its role needs. They are generated from one source each by `.AIAgents/scripts/build-agents.py`.
+Cody follows **SDD (spec-driven development)** with the same workflow steps: it reads `.ai/current` and the spec files
+to know the current stage, so it can resume; every task lists the acceptance criteria it covers and keeps its status in
+`tasks.md`; a red or amber review creates new tasks and is reviewed again; if the requirement changes, the spec changes
+first. Handoff between brands goes through `.ai/current` and `specs/`, and Cody runs another vendor's CLI only if you ask.
 
 📖 Full guide (the crew, settings you can change, memory, Engram): [`.AIAgents/CODY.md`](.AIAgents/CODY.md)
 
