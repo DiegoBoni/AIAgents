@@ -122,6 +122,9 @@ independent tasks to other agents and verifies their work. When you change its b
 
 On Gemini, KrakBot writes code even though the other Gemini skills and commands are analysis-only.
 
+KrakBot asks the developer's name once and remembers it. Memory is chosen in the installer (`--memory project|engram|none`,
+stored in `.ai/krakbot.config` with `style=creative|plain`).
+
 📖 Full guide (settings you can change, memory, Engram): [KRAKBOT.md](KRAKBOT.md)
 
 Run KrakBot as the **main agent** of the session. If you ask Claude to "use krakbot", it runs as a subagent: you only see
@@ -293,6 +296,9 @@ tareas independientes a otros agentes y verifica su trabajo. Si cambiás su comp
 | Copilot | `.github/agents/krakbot.agent.md` | Selector de agentes | Tool `agent`, donde la superficie lo permita |
 
 En Gemini, KrakBot escribe código aunque las demás skills y comandos de Gemini son solo de análisis.
+
+KrakBot pregunta el nombre del desarrollador una vez y lo recuerda. La memoria se elige en el instalador
+(`--memory project|engram|none`, guardada en `.ai/krakbot.config` junto con `style=creative|plain`).
 
 📖 Guía completa (ajustes, memoria, Engram): [KRAKBOT.md](KRAKBOT.md)
 

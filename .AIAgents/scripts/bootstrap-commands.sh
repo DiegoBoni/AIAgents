@@ -5,12 +5,14 @@ set -euo pipefail
 usage() {
   cat <<'HELP'
 Usage:
-  ./.AIAgents/scripts/bootstrap-commands.sh [--repo PATH] [--agent AGENT] [--mode copy|link]
+  ./.AIAgents/scripts/bootstrap-commands.sh [--repo PATH] [--agent AGENT] [--mode copy|link] [--memory project|engram|none]
 
 Options:
   --repo PATH     Target repository path. Default: current directory.
   --agent AGENT   codex | gemini | claude | copilot | all. Default: all.
   --mode MODE     copy | link. Default: copy.
+  --memory MODE   KrakBot memory: project | engram | none. Default: project (kept as is when the
+                  config already exists and this option is not given).
   -h, --help      Show help.
 
 Examples:
@@ -25,6 +27,7 @@ MODULE_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 REPO_PATH="$(pwd)"
 AGENT="all"
 MODE="copy"
+MEMORY=""
 START_MARK="<!-- .AIAgents Autoload Start -->"
 END_MARK="<!-- .AIAgents Autoload End -->"
 
@@ -40,6 +43,10 @@ while [[ $# -gt 0 ]]; do
       ;;
     --mode)
       MODE="$2"
+      shift 2
+      ;;
+    --memory)
+      MEMORY="$2"
       shift 2
       ;;
     -h|--help)
@@ -66,6 +73,11 @@ if [[ "$REPO_PATH" == "$MODULE_ROOT" || "$REPO_PATH" == "$MODULE_ROOT"/* ]]; the
   echo "  Run from your project root or pass --repo /path/to/your/project" >&2
   exit 1
 fi
+
+case "$MEMORY" in
+  ""|project|engram|none) ;;
+  *) echo "Invalid --memory: $MEMORY (use: project | engram | none)" >&2; exit 1 ;;
+esac
 
 case "$AGENT" in
   codex|gemini|claude|copilot|all) ;;
@@ -177,6 +189,49 @@ ensure_project_context() {
 TODO: Run `/scan` to populate this file.
 DOC
       echo "Created fallback: $target_context"
+    fi
+  fi
+}
+
+# KrakBot settings live in .ai/krakbot.config (memory=..., style=...). Existing values are kept unless
+# --memory is given. With memory=project, the memory folder is scaffolded; its local/ part is git-ignored.
+ensure_krakbot_config() {
+  local config="$REPO_PATH/.ai/krakbot.config"
+  local current_memory="" current_style=""
+
+  mkdir -p "$REPO_PATH/.ai"
+  if [[ -f "$config" ]]; then
+    current_memory="$(sed -n 's/^memory=//p' "$config" | head -n 1)"
+    current_style="$(sed -n 's/^style=//p' "$config" | head -n 1)"
+  fi
+
+  local memory="${MEMORY:-${current_memory:-project}}"
+  local style="${current_style:-creative}"
+
+  if [[ ! -f "$config" || -n "$MEMORY" ]]; then
+    cat > "$config" <<CONF
+# KrakBot settings. Edit and save: it is read at the start of every session.
+# memory: project (files in .ai/memory/) | engram (Engram MCP server) | none
+memory=$memory
+# style: creative (icons, ideas) | plain (no icons, short)
+style=$style
+CONF
+    echo "Wrote: $config (memory=$memory, style=$style)"
+  fi
+
+  if [[ "$memory" == "project" ]]; then
+    mkdir -p "$REPO_PATH/.ai/memory/local"
+    if [[ ! -f "$REPO_PATH/.ai/memory/MEMORY.md" ]]; then
+      cat > "$REPO_PATH/.ai/memory/MEMORY.md" <<'DOC'
+# Project memory
+
+One line per memory: `- [Title](file.md) — hook`. KrakBot reads this index at the start of each session.
+Personal notes live in `local/` (git-ignored).
+DOC
+      echo "Created: $REPO_PATH/.ai/memory/MEMORY.md"
+    fi
+    if [[ ! -f "$REPO_PATH/.ai/memory/local/.gitignore" ]]; then
+      printf '*\n!.gitignore\n' > "$REPO_PATH/.ai/memory/local/.gitignore"
     fi
   fi
 }
@@ -520,6 +575,7 @@ if [[ "$AGENT" == "copilot" || "$AGENT" == "all" ]]; then
 fi
 
 ensure_project_context
+ensure_krakbot_config
 
 echo "Done. Installed in $REPO_PATH:"
-echo "  .claude/   .codex/   .gemini/   .copilot/commands/   .github/skills/   .github/agents/   .github/copilot-instructions.md   .ai/project-context.md"
+echo "  .claude/   .codex/   .gemini/   .copilot/commands/   .github/skills/   .github/agents/   .github/copilot-instructions.md   .ai/project-context.md   .ai/krakbot.config"

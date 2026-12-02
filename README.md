@@ -33,7 +33,12 @@ bash <(curl -fsSL https://raw.githubusercontent.com/DiegoBoni/AIAgents/main/inst
 
 # All agents, symlink mode (updates automatically when this repo changes)
 bash <(curl -fsSL https://raw.githubusercontent.com/DiegoBoni/AIAgents/main/install.sh) --agent all --mode link
+
+# Choose KrakBot's memory without being asked: project (default) | engram | none
+bash <(curl -fsSL https://raw.githubusercontent.com/DiegoBoni/AIAgents/main/install.sh) --memory engram
 ```
+
+From a terminal the installer asks which memory KrakBot should use (project files, Engram or none).
 
 After install, open the project in your agent and run `/scan` to get started.
 
@@ -175,6 +180,9 @@ skills, and delegates independent tasks to other agents, then checks their work.
 | Gemini | `.gemini/agents/krakbot.md` | "KrakBot, ..." (without `@`) | From the main session only: Gemini subagents cannot call other agents |
 | Copilot | `.github/agents/krakbot.agent.md` | Agent picker | `agent` tool, where the surface allows it |
 
+KrakBot asks your name once and remembers it (memory: project files, Engram or none, chosen in the installer), and is
+creative and icon-rich by default (`style=plain` to quiet it). Both live in `.ai/krakbot.config`.
+
 Run KrakBot as the **main agent** of the session. If you ask Claude to "use krakbot", it runs as a subagent:
 you only see its final report, you cannot talk to it while it works, and it may not be able to delegate. Each
 agent file lists its other options (model, tools, and so on) commented out, ready to uncomment.
@@ -303,6 +311,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/DiegoBoni/AIAgents/main/inst
 ```
 --agent AGENT   claude | codex | gemini | copilot | all  (default: all)
 --mode  MODE    copy | link                    (default: copy)
+--memory MODE   project | engram | none        (KrakBot memory; default: asks, or project without a terminal)
 --target PATH   target project path            (install.sh only)
 --repo  PATH    target project path            (bootstrap-commands.sh only)
 ```
