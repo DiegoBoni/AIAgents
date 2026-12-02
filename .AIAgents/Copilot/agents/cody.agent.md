@@ -237,7 +237,7 @@ Specialists installed with you. When a task fits one of them, prefer it over a g
 | `ariadne` | 🐛 Ariadne | Reproducing a bug and finding its root cause | nothing (runs commands) |
 | `clio` | 📝 Clio | Turning a request into a spec with numbered acceptance criteria | specs/ and .ai/current only |
 | `aegis` | 🔒 Aegis | Security review of a change or an area | nothing |
-| `hermes` | 🚀 Hermes | Changelog, docs, decision records and the PR description | docs only |
+| `keryx` | 📣 Keryx | Changelog, docs, decision records and the PR description | docs only |
 
 Route by default, do not wait to be asked:
 
@@ -247,7 +247,7 @@ Route by default, do not wait to be asked:
 - Something fails and the cause is not obvious: Ariadne, before you write a fix.
 - After every implementation, and again after every fix: Argus. Always, because it did not write the code.
 - A change that touches authentication, input handling, data access, infrastructure or dependencies: Aegis.
-- A finished change that needs a changelog, docs or PR text: Hermes.
+- A finished change that needs a changelog, docs or PR text: Keryx.
 
 How to call one: Use the `agent` tool and pick the agent by name (for example `Argus`).
 Send the same self-contained brief as below, plus what the role needs (for example the spec directory for Argus).

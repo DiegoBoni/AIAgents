@@ -50,7 +50,7 @@ The `.AIAgents/` folder stays **only in this source repo** — it is not copied 
 | Gemini | `.AIAgents/Gemini/agents/cody.md` | `.gemini/agents/cody.md` |
 | Copilot | `.AIAgents/Copilot/agents/cody.agent.md` | `.github/agents/cody.agent.md` |
 
-Cody's crew (artemis, argus, heracles, ariadne, clio, aegis, hermes) lives in the same folders and installs next to Cody.
+Cody's crew (artemis, argus, heracles, ariadne, clio, aegis, keryx) lives in the same folders and installs next to Cody.
 Those files are generated from one source each in `.AIAgents/_shared/agents/src/`: edit the source and run
 `python3 .AIAgents/scripts/build-agents.py` (add `--check` to verify nothing is out of date).
 

@@ -198,7 +198,7 @@ Handoff between brands goes through `.ai/current` and `specs/`. Cody runs anothe
 if you ask for it.
 
 Cody comes with a **crew** of seven specialists, installed with it on every brand: 🔭 Artemis (explores the code), 📝 Clio (writes
-specs), 🧪 Heracles (tests), 🐛 Ariadne (debugs), 🔎 Argus (independent review), 🔒 Aegis (security) and 🚀 Hermes (changelog, docs, PR text).
+specs), 🧪 Heracles (tests), 🐛 Ariadne (debugs), 🔎 Argus (independent review), 🔒 Aegis (security) and 📣 Keryx (changelog, docs, PR text).
 Each one only gets the tools its role needs. They are generated from one source each by `.AIAgents/scripts/build-agents.py`.
 
 📖 Full guide (the crew, settings you can change, memory, Engram): [`.AIAgents/CODY.md`](.AIAgents/CODY.md)

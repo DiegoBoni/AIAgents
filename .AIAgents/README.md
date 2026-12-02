@@ -127,7 +127,7 @@ On Gemini, Cody writes code even though the other Gemini skills and commands are
 Cody asks the developer's name once and remembers it. Memory is chosen in the installer (`--memory project|engram|none`,
 stored in `.ai/cody.config` with `style=creative|plain`).
 
-Cody comes with a crew of seven specialists (Artemis, Clio, Heracles, Ariadne, Argus, Aegis, Hermes), installed next to it and
+Cody comes with a crew of seven specialists (Artemis, Clio, Heracles, Ariadne, Argus, Aegis, Keryx), installed next to it and
 generated from `_shared/agents/src/` with `scripts/build-agents.py`.
 
 📖 Full guide (the crew, settings you can change, memory, Engram): [CODY.md](CODY.md)
@@ -307,7 +307,7 @@ En Gemini, Cody escribe código aunque las demás skills y comandos de Gemini so
 Cody pregunta el nombre del desarrollador una vez y lo recuerda. La memoria se elige en el instalador
 (`--memory project|engram|none`, guardada en `.ai/cody.config` junto con `style=creative|plain`).
 
-Cody viene con un equipo de siete especialistas (Artemis, Clio, Heracles, Ariadne, Argus, Aegis, Hermes), instalados junto a él y
+Cody viene con un equipo de siete especialistas (Artemis, Clio, Heracles, Ariadne, Argus, Aegis, Keryx), instalados junto a él y
 generados desde `_shared/agents/src/` con `scripts/build-agents.py`.
 
 📖 Guía completa (el equipo, ajustes, memoria, Engram): [CODY.md](CODY.md)
