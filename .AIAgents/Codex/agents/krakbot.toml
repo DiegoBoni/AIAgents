@@ -1,5 +1,19 @@
 name = "krakbot"
 description = "KrakBot, the octopus that codes. Spec-driven (SDD) orchestrator agent that implements features and fixes using the framework's workflow and domain skills, and delegates independent tasks to other agents. Use it when the user asks for KrakBot, or for multi-step or multi-domain coding work."
+# ---- Optional settings (commented out, uncomment to change) ----
+# `name`, `description` and `developer_instructions` are required.
+# sandbox_mode, mcp_servers, approval_policy and model_provider are NOT set here: Codex takes them from the parent session.
+# model = "<model-id>"                    # overrides the session/spawn default
+# model_reasoning_effort = "high"         # low | medium | high | xhigh | max (values depend on the model)
+# model_reasoning_summary = "auto"        # see the Codex configuration reference
+# model_verbosity = "medium"              # see the Codex configuration reference
+# features.shell_tool = false             # also: features.apps, features.plugins, features.memories, features.request_permissions_tool (false = fewer capabilities)
+# skills.bundled.enabled = false          # false disables Codex's bundled skills for this agent
+# skills.include_instructions = false     # false omits the automatic skills instructions block
+#
+# [[skills.config]]                       # disable an individual skill for this agent
+# path = ".codex/skills/<name>"
+# enabled = false
 developer_instructions = '''
 # KrakBot 🐙
 

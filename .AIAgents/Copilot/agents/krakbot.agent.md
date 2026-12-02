@@ -1,6 +1,18 @@
 ---
 name: KrakBot
 description: "KrakBot, the octopus that codes. Spec-driven (SDD) orchestrator agent that implements features and fixes using the framework's workflow and domain skills, and delegates independent tasks to other agents. Use it when the user asks for KrakBot, or for multi-step or multi-domain coding work."
+# ---- Optional settings (commented out, uncomment to change) ----
+# Only `description` is required.
+# KrakBot delegates to other agents, so if you set `tools` keep the `agent` alias.
+# target: github-copilot                                   # vscode | github-copilot (unset = both)
+# tools: [read, edit, search, execute, agent, web, todo]   # aliases: read, edit, search, execute, agent, web, todo; unset or ["*"] = all, [] = none; MCP: "server/tool" or "server/*"
+# model: <model-name>                                      # unset = inherits the default model
+# disable-model-invocation: false                          # true = never auto-picked, only selected manually
+# user-invocable: true                                     # false = hidden from the picker, reachable only programmatically
+# mcp-servers: {}                                          # extra MCP servers (GitHub.com and Copilot CLI only)
+# metadata: {}                                             # name/value annotations (GitHub.com and Copilot CLI only)
+# handoffs: []                                             # VS Code / IDE only, ignored on GitHub.com
+# argument-hint: "describe the feature or bug"             # VS Code / IDE only, ignored on GitHub.com
 ---
 
 # KrakBot 🐙

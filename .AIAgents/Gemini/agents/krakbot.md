@@ -1,6 +1,16 @@
 ---
 name: krakbot
 description: "KrakBot, the octopus that codes. Spec-driven (SDD) orchestrator agent that implements features and fixes using the framework's workflow and domain skills, and delegates independent tasks to other agents. Use it when the user asks for KrakBot, or for multi-step or multi-domain coding work."
+# ---- Optional settings (commented out, uncomment to change) ----
+# Only `name` and `description` are required.
+# By default the agent inherits the main session's tools and model.
+# kind: local                    # local (default) | remote
+# tools: ["*"]                   # tool names; wildcards: "*" (all), "mcp_*" (all MCP), "mcp_<server>_*" (one server); omit = inherit all
+# model: gemini-3-preview        # any available model ID; default = inherit the main session model
+# temperature: 1                 # 0.0 to 2.0 (default 1)
+# max_turns: 30                  # default 30; raise it for long SDD runs
+# timeout_mins: 10               # default 10; raise it for long SDD runs
+# mcpServers: {}                 # inline MCP servers, isolated to this agent
 ---
 
 # KrakBot 🐙

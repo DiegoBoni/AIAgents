@@ -1,6 +1,26 @@
 ---
 name: krakbot
 description: "KrakBot, the octopus that codes. Spec-driven (SDD) orchestrator agent that implements features and fixes using the framework's workflow and domain skills, and delegates independent tasks to other agents. Use it when the user asks for KrakBot, or for multi-step or multi-domain coding work."
+# ---- Optional settings (commented out, uncomment to change) ----
+# Only `name` and `description` are required. Unknown keys are ignored.
+# By default the agent inherits the session's tools and model.
+# KrakBot delegates and loads skills, so if you restrict `tools` keep Agent and Skill.
+# tools: Read, Grep, Glob, Edit, Write, Bash, Agent, Skill  # allowlist (comma list or YAML list); omit = inherit all
+# disallowedTools: WebSearch, WebFetch                      # denylist, removed from the inherited/allowed tools
+# model: inherit                                            # sonnet | opus | haiku | fable | full model ID | inherit
+# effort: high                                              # low | medium | high | xhigh | max (levels depend on model)
+# permissionMode: default                                   # default | acceptEdits | auto | dontAsk | bypassPermissions | plan | manual
+# maxTurns: 50                                              # agentic turns before stopping
+# skills: [scan]                                            # skills preloaded in full at startup (uses context)
+# mcpServers: [my-server]                                   # configured server names, or inline {name: config}
+# hooks: {}                                                 # lifecycle hooks scoped to this agent
+# memory: project                                           # user | project | local (persistent memory scope)
+# background: false                                         # true = always run in the background
+# isolation: worktree                                       # run in a temporary git worktree (only value)
+# color: orange                                             # red | blue | green | yellow | purple | orange | pink | cyan
+# initialPrompt: "Run status and tell me where we are."     # first turn auto-sent when run with --agent
+# omitClaudeMd: false                                       # true skips CLAUDE.md (KrakBot relies on it: keep false)
+# autoCompactWindow: 200000                                 # min 100000; newer Claude Code versions only
 ---
 
 # KrakBot 🐙
