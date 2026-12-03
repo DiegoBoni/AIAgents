@@ -14,14 +14,13 @@ loading only the context relevant to each task.
 
 It also brings a dev team: **Cody** and the crew of seven specialists that work with him, installed in your repo.
 
-```
- ▄████▄    ▄████ █   ▄████▄▀   ▄████▄    ▄████▄   ▄▀█▀█▀█▄   ▄████▄    ▄████▄
-▀█▄██▄█▀   █▄██▄▀█   █▄██▄█    █▄██▄█    █▄██▄█   █▀█▀█▀██   █▄██▄█    █▄██▄█
- ▄████▄    ▄████▄▀   ▄████▄   █▄████▄█   ▄████▄    ▀████▀   ████████   ▄████▄▀▄
-████████   ▀█▀▀█▀   █▀█▀▀█▀   █ ▀██▀ █  ▄▀█▀▀█▀▄   ▀█▀▀█▀    ▀████▀    ▀█▀▀█▀ ▀
-Cody      Artemis   Clio      Heracles  Ariadne   Argus     Aegis     Keryx
-lead      explore   specs     tests     debug     review    secure    release
-```
+<p align="center">
+  <img src="docs/img/cody-team.png" alt="Cody and his crew: Argus, Heracles, Clio and Artemis behind; Ariadne, Cody, Aegis and Keryx in front" width="860">
+</p>
+
+<p align="center">
+  <sub>Cody · Artemis (explore) · Clio (specs) · Heracles (tests) · Ariadne (debug) · Argus (review) · Aegis (secure) · Keryx (release)</sub>
+</p>
 
 [Meet the team](#meet-the-team)
 
