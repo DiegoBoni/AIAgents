@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/img/ai-agents-title.svg" alt="AI Agents" width="760">
+  <img src="docs/img/ai-agents-title.svg" alt="AI Agents" width="680">
 </p>
 
 A reusable AI agent framework designed to be bootstrapped into any software project.
