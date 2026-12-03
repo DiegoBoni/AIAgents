@@ -8,7 +8,7 @@ and domain-scoped skills for Claude, Codex, Gemini and Copilot — keeping token
 loading only the context relevant to each task.
 
 It also brings a dev team: **Cody** and the crew of seven specialists that work with him, installed in your repo, and a
-wizard, [`/cody-config`](#tune-the-team-to-your-project--cody-config), that tunes them to your project.
+wizard, [`/cody-config`](#set-up-cody-for-your-project--cody-config), that tunes them to your project.
 
 <p align="center">
   <img src="docs/img/cody-team.png" alt="Cody and his crew: Argus, Heracles, Clio and Artemis behind; Ariadne, Cody, Aegis and Keryx in front" width="860">
@@ -48,7 +48,96 @@ bash <(curl -fsSL https://raw.githubusercontent.com/DiegoBoni/AIAgents/main/inst
 
 From a terminal the installer asks which memory Cody should use (project files, Engram or none).
 
-After install, open the project in your agent and run `/scan` to get started.
+After install, open the project in your agent and run `/scan` to get started, then `/cody-config` to set Cody up for the
+project (see below).
+
+---
+
+## Set up Cody for your project — `/cody-config`
+
+**`/cody-config` is a setup wizard for Cody and his crew.** You run it once after installing, and again when the project
+changes. In a short conversation it configures Cody, asks about your project, and then adjusts each specialist to match.
+Nothing is edited until you confirm one table.
+
+### What it is for
+
+Out of the box every project gets the same team. A weekend prototype and an app that handles payments do not need the
+same amount of review, and the settings that change that (model, effort, limits, tools, permissions) are hidden as
+comments inside eight agent files per brand. `/cody-config` solves three things:
+
+- **You do not edit agent files by hand.** Model, effort, limits, tools, permissions, memory and style are asked as
+  questions, and Cody can also become the agent you talk to on every session.
+- **The team fits the project.** It asks about priority, stage, tests, team size and freedom, and sets each specialist
+  accordingly: who reviews what, who may edit, which model each one uses, who stays off.
+- **Your choices survive.** The installer overwrites agent files, so your answers are saved in `.ai/crew.config`
+  (commit it). After a reinstall, `cody-config apply` puts them back.
+
+### A conversation, for example
+
+An illustration of the flow, not a real transcript:
+
+```
+You    /cody-config
+Cody   Let's set me up. Which model and how much effort should I use?
+You    The strongest one, high effort
+Cody   Should I be the agent you talk to on every session?
+You    Yes
+Cody   What matters most here: economy, balanced or quality?   And the stage: prototype, production or regulated?
+You    Quality. It handles payments, so regulated.
+Cody   Tests: strong, some or few?   Solo or a team?   Ask before each edit, or let the crew edit?
+You    Few tests, solo, ask first.
+Cody   Here is what I propose for me and the seven specialists:
+       a table, one row per agent, with the change and why.        Apply it?
+You    Yes
+Cody   Done. Settings applied and the profile saved in .ai/crew.config.
+```
+
+### What your answers change
+
+Cody reads the profile at the start of each session and uses it when routing work:
+
+| You said | Cody does |
+|---|---|
+| `stage=regulated` | Calls Aegis on every change |
+| `tests=few` | Calls Heracles on every task |
+| `team=solo` | Calls Keryx only when asked |
+| `stage=prototype` and `priority=economy` | Skips Aegis and Keryx unless asked |
+
+The profile is a hint: it never overrides what you ask for in a session. In `.ai/crew.config` it looks like this:
+
+```
+[profile]
+priority=quality
+stage=regulated
+tests=few
+team=solo
+autonomy=ask
+```
+
+### The five steps
+
+| Step | What happens |
+|---|---|
+| 1. Cody | Model, effort, limits, tools, permissions, style and memory, in a few short rounds |
+| 2. Default agent | Make Cody the agent you talk to on every session |
+| 3. Your project | Priority (economy, balanced, quality), stage (prototype, production, regulated), how good the tests are, solo or team, how much freedom the crew gets, a free note |
+| 4. Proposal | One table with the settings for Cody and each specialist. Nothing changes until you confirm it |
+| 5. Apply and check | It edits only the lines in the table, saves `.ai/crew.config` and reports what changed |
+
+You can turn a specialist off, only when you ask for it. Claude and Gemini block the agent in their settings. On Copilot
+Cody can no longer pick it by himself. On Codex there is no off switch, so the wizard offers to delete its file. Cody then
+falls back to a general agent or does the task himself, and says so.
+
+### How to run it
+
+| Brand | Command |
+|---|---|
+| Claude, Codex, Gemini | `/cody-config`, or ask Cody: "run cody-config" |
+| Copilot | Paste `.copilot/commands/cody-config.md` into Copilot Chat (Agent mode) |
+
+Pass `cody`, `crew`, `show` or `apply` to run only that part: Cody's own settings, the crew tuning, print the current
+settings, or re-apply `.ai/crew.config` after a reinstall. Default agent: on Claude it is a real setting
+(`"agent": "cody"`); on the other brands it is an instruction Cody's file carries, not a switch.
 
 ---
 
@@ -268,11 +357,10 @@ its final report, you cannot talk to it while it works, and it may not be able t
 Cody asks your name once and remembers it (memory: project files, Engram or none, chosen in the installer), and is
 creative and icon-rich by default (`style=plain` to quiet it). Both live in `.ai/cody.config`.
 
-**Make it yours with `/cody-config`.** A wizard sets Cody's model, effort, limits, tools, memory and style, can make him the
-default agent, then asks about your project (priority, stage, tests, team) and proposes settings for each crew agent. You
-confirm one table before anything changes, and your answers are saved in `.ai/crew.config` so `cody-config apply` brings them
-back after a reinstall. Prefer to edit by hand? Each agent file lists its options commented out, ready to uncomment. The crew
-files are generated from one source each by `.AIAgents/scripts/build-agents.py`.
+**Make it yours with `/cody-config`.** It is the wizard that sets Cody up and tunes the crew to your project: see
+[Set up Cody for your project](#set-up-cody-for-your-project--cody-config). Prefer to edit by hand? Each agent file lists
+its options commented out, ready to uncomment. The crew files are generated from one source each by
+`.AIAgents/scripts/build-agents.py`.
 
 Cody follows **SDD (spec-driven development)** with the same workflow steps: it reads `.ai/current` and the spec files
 to know the current stage, so it can resume; every task lists the acceptance criteria it covers and keeps its status in
@@ -280,54 +368,6 @@ to know the current stage, so it can resume; every task lists the acceptance cri
 first. Handoff between brands goes through `.ai/current` and `specs/`, and Cody runs another vendor's CLI only if you ask.
 
 📖 Full guide (the crew, settings you can change, memory, Engram): [`.AIAgents/CODY.md`](.AIAgents/CODY.md)
-
-### Tune the team to your project — `/cody-config`
-
-Out of the box every project gets the same team. A weekend prototype and a regulated product do not need the same
-amount of review, and the options that change this (model, limits, tools) sit commented out in eight agent files per
-brand. `/cody-config` is a wizard that does it for you: it sets Cody up, asks about your project, and adjusts the rest
-of the crew to match.
-
-**What it solves**
-
-- **Hunting through agent files.** Model, effort, limits, tools, permissions, memory and style are asked in a short
-  conversation, not edited by hand in each file.
-- **One team for every project.** It interviews you about the project and proposes settings for each crew agent.
-- **Losing your changes.** The installer overwrites agent files, so your answers are also saved in `.ai/crew.config`.
-  After a reinstall, `cody-config apply` brings them back.
-
-**How it goes**
-
-| Step | What happens |
-|---|---|
-| 1. Cody | Model, effort, limits, tools, permissions, style and memory, in a few short rounds |
-| 2. Default agent | Make Cody the agent you talk to on every session |
-| 3. Your project | Priority (economy, balanced, quality), stage (prototype, production, regulated), how good the tests are, solo or team, how much freedom the crew gets, a free note |
-| 4. Proposal | One table with the settings for Cody and each specialist. Nothing changes until you confirm it |
-| 5. Apply and check | It edits only the lines in the table, saves `.ai/crew.config` and reports what changed |
-
-**What your answers change.** Cody reads the profile at the start of each session and uses it when routing work:
-
-| You said | Cody does |
-|---|---|
-| `stage=regulated` | Calls Aegis on every change |
-| `tests=few` | Calls Heracles on every task |
-| `team=solo` | Calls Keryx only when asked |
-| `stage=prototype` and `priority=economy` | Skips Aegis and Keryx unless asked |
-
-You can also turn a specialist off, only when you ask for it. Claude and Gemini block the agent in their settings. On
-Copilot Cody can no longer pick it by himself. On Codex there is no off switch, so the wizard offers to delete its file.
-Cody then falls back to a general agent or does the task himself, and says so.
-
-How to run it:
-
-| Brand | Command |
-|---|---|
-| Claude, Codex, Gemini | `/cody-config`, or ask Cody: "run cody-config" |
-| Copilot | Paste `.copilot/commands/cody-config.md` into Copilot Chat (Agent mode) |
-
-You can pass `cody`, `crew`, `show` or `apply` to run only that part. Default agent: on Claude it is a real setting
-(`"agent": "cody"`); on the other brands it is an instruction Cody's file carries, not a switch.
 
 ---
 
